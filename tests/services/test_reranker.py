@@ -108,6 +108,24 @@ class RerankerTests(unittest.TestCase):
 
     @patch("librarian.services.reranker.requests.post")
     @patch("librarian.services.reranker.requests.get")
+    def test_rerank_documents_honors_a_smaller_per_call_top_k(self, get, post):
+        get.return_value = self.response({"data": [{"id": "rerank-model"}]})
+        post.return_value = self.response({
+            "results": [
+                {"index": 0, "relevance_score": 0.1},
+                {"index": 1, "relevance_score": 0.8},
+                {"index": 2, "relevance_score": 0.5},
+            ]
+        })
+        reranker = Reranker(top_k=5)
+        documents = [Document(page_content=str(index)) for index in range(3)]
+
+        ranked = reranker.rerank_documents(documents, "query", top_k=2)
+
+        self.assertEqual([document.page_content for document in ranked], ["1", "2"])
+
+    @patch("librarian.services.reranker.requests.post")
+    @patch("librarian.services.reranker.requests.get")
     def test_reranker_http_errors_are_propagated(self, get, post):
         get.return_value = self.response({"data": [{"id": "rerank-model"}]})
         post.return_value.raise_for_status.side_effect = requests.HTTPError("failed")

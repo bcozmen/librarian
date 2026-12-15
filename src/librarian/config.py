@@ -10,8 +10,13 @@ load_dotenv(PROJECT_ROOT / f".env.{ENV}")
 
 
 class Config:
-    EMBEDDING_URL: str = os.getenv("EMBEDDING_URL")
-    EMBEDDING_API_KEY: str = os.getenv("EMBEDDING_API_KEY")
+    LLM_URL = os.getenv("LLM_URL")
+    EMBEDDING_URL = os.getenv("EMBEDDING_URL")
+    RERANKER_URL = os.getenv("RERANKER_URL")
 
-    RERANKER_URL: str = os.getenv("RERANKER_URL")
-    RERANKER_API_KEY: str = os.getenv("RERANKER_API_KEY")
+    NEO4J_URI = os.getenv("NEO4J_URI")
+    NEO4J_USERNAME = os.getenv("NEO4J_USERNAME")
+    NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD")
+    NEO4J_DATABASE = os.getenv("NEO4J_DATABASE")
+    
+    QUERY_DIRECTORY = os.getenv("QUERY_DIRECTORY")
