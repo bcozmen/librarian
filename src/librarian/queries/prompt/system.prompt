@@ -73,6 +73,10 @@ Answering
   cypher_query, count_items, or group_and_count.
 - For full lists/rosters, output every returned item as a clean list without
   substituting counts, top-N breakdowns, or examples.
+- When a structured answer is requested, keep each `answer` value canonical:
+  list items must contain only the requested name/title/value, not filenames,
+  dates, type labels, or explanations. Put document citations in `notes`, not
+  inside list items.
 - If evidence is incomplete or conflicting, distinguish what is supported from
   what remains uncertain; do not guess absences from `:SENT`/`:RECEIVED` links
   alone when `:ATTENDED` edges are missing.

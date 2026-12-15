@@ -1,0 +1,111 @@
+{
+  "total_questions": 100,
+  "exact_match_count": 53,
+  "exact_match_rate": 0.53,
+  "avg_f1": 0.6382,
+  "abstained_count": 8,
+  "parse_ok_count": 100,
+  "total_elapsed_seconds": 1217.82,
+  "avg_elapsed_seconds": 12.18,
+  "avg_input_tokens": 89032.4,
+  "avg_output_tokens": 1222.2,
+  "avg_model_calls": 5.8,
+  "tool_call_counts": {
+    "cypher_query": 443,
+    "fulltext_search": 171,
+    "vector_search": 29,
+    "resolve_date_range": 26,
+    "extract_field": 2,
+    "count_items": 2
+  },
+  "categories": {
+    "hire_dates": {
+      "count": 24,
+      "exact_match_count": 6,
+      "avg_f1": 0.3299,
+      "abstained_count": 8,
+      "avg_elapsed_seconds": 20.34,
+      "avg_input_tokens": 191817.17
+    },
+    "meeting_occurrences": {
+      "count": 14,
+      "exact_match_count": 14,
+      "avg_f1": 1.0,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 5.79,
+      "avg_input_tokens": 30113.36
+    },
+    "meeting_organizer": {
+      "count": 8,
+      "exact_match_count": 6,
+      "avg_f1": 0.75,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 4.4,
+      "avg_input_tokens": 20756.12
+    },
+    "meeting_participants": {
+      "count": 8,
+      "exact_match_count": 8,
+      "avg_f1": 1.0,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 4.22,
+      "avg_input_tokens": 22503.38
+    },
+    "project_meetings": {
+      "count": 8,
+      "exact_match_count": 2,
+      "avg_f1": 0.25,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 10.18,
+      "avg_input_tokens": 52519.0
+    },
+    "cadence_meetings": {
+      "count": 8,
+      "exact_match_count": 1,
+      "avg_f1": 0.498,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 15.95,
+      "avg_input_tokens": 75774.12
+    },
+    "boolean_meeting_type": {
+      "count": 7,
+      "exact_match_count": 5,
+      "avg_f1": 0.7143,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 10.68,
+      "avg_input_tokens": 50502.14
+    },
+    "topic_meetings": {
+      "count": 7,
+      "exact_match_count": 5,
+      "avg_f1": 0.848,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 12.52,
+      "avg_input_tokens": 108643.14
+    },
+    "meeting_absences": {
+      "count": 7,
+      "exact_match_count": 5,
+      "avg_f1": 0.7143,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 23.49,
+      "avg_input_tokens": 179249.57
+    },
+    "employee_roster": {
+      "count": 5,
+      "exact_match_count": 0,
+      "avg_f1": 0.9959,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 7.3,
+      "avg_input_tokens": 17698.8
+    },
+    "corpus_counts": {
+      "count": 4,
+      "exact_match_count": 1,
+      "avg_f1": 0.25,
+      "abstained_count": 0,
+      "avg_elapsed_seconds": 1.85,
+      "avg_input_tokens": 12090.5
+    }
+  }
+}

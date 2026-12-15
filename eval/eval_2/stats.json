@@ -9,7 +9,7 @@
   "avg_elapsed_seconds": 13.84,
   "avg_input_tokens": 93619.74,
   "avg_output_tokens": 1619.24,
-  "avg_model_calls": null,
+  "avg_model_calls": 6.24,
   "tool_call_counts": {
     "cypher_query": 510,
     "count_items": 6,

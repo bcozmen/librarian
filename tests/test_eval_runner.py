@@ -35,6 +35,15 @@ class EvalRunnerTests(unittest.TestCase):
         )
         self.assertIn("Expected answer_type: int.", query)
         self.assertIn('"answer"', query)
+        self.assertIn("Return exactly one JSON object and nothing else", query)
+        self.assertIn("citations, filenames, and dates here", query)
+
+    def test_build_eval_query_requires_canonical_list_values(self):
+        query = build_eval_query(
+            {"question": "Which meetings occurred?", "answer_type": "List[str]"}
+        )
+        self.assertIn("only the canonical requested value", query)
+        self.assertIn("no filename, date, citation, type label, or explanation", query)
 
     def test_parse_structured_answer_coerces_types(self):
         val_int, notes_int, ok_int = parse_structured_answer(
@@ -85,6 +94,35 @@ class EvalRunnerTests(unittest.TestCase):
         ])
         self.assertEqual(summary["exact_match_count"], 1)
         self.assertEqual(summary["tool_call_counts"], {"cypher_query": 1})
+
+    def test_summary_counts_model_call_records(self):
+        score = {
+            "exact_match": True,
+            "abstained": False,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+        }
+        records = [
+            {
+                "category": "other",
+                "parse_ok": True,
+                "score": score,
+                "tool_calls": [],
+                "stats": {"model_calls": [{}, {}, {}]},
+            },
+            {
+                "category": "other",
+                "parse_ok": True,
+                "score": score,
+                "tool_calls": [],
+                "stats": {"model_calls": 1},
+            },
+        ]
+
+        summary = summarize_results(records)
+
+        self.assertEqual(summary["avg_model_calls"], 2.0)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@
 - **Structured Parse OK:** 100 / 100
 - **Total / Avg Elapsed:** 1384.05s / 13.84s
 - **Avg Input / Output Tokens:** 93619.74 / 1619.24
-- **Avg Model Calls:** None
+- **Avg Model Calls:** 6.24
 - **Tool Calls:** {'cypher_query': 510, 'count_items': 6, 'fulltext_search': 171, 'vector_search': 21, 'resolve_date_range': 22}
 
 ## By Category

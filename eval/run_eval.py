@@ -21,7 +21,11 @@ _TYPE_INSTRUCTIONS = {
     "int": 'an integer (e.g. 7), or null if the value cannot be determined from the data',
     "bool": 'a JSON boolean (true or false), or null if it cannot be determined',
     "str": 'a single string (just the requested name/title/value), or null if unknown',
-    "List[str]": 'a JSON array of strings containing every matching item (use [] if none)',
+    "List[str]": (
+        'a JSON array containing every matching item (use [] if none); each item must be '
+        'only the canonical requested value (such as a person name or meeting title), '
+        'with no filename, date, citation, type label, or explanation'
+    ),
 }
 
 
@@ -85,9 +89,11 @@ def build_eval_query(question: dict[str, Any], *, structured: bool = True) -> st
         f"{text}\n\n"
         f"[Output format]\n"
         f"Expected answer_type: {answer_type}.\n"
-        f"End your response with a single JSON object inside ```json ... ``` with keys:\n"
+        f"Return exactly one JSON object and nothing else (no prose, Markdown, or code fence), "
+        f"with exactly these keys:\n"
         f'- "answer": {type_hint}\n'
-        f'- "notes": concise evidence summary or limitation (one short paragraph)'
+        f'- "notes": concise evidence summary or limitation (one short paragraph); put all '
+        f"citations, filenames, and dates here, never inside answer values"
     )
 
 
@@ -234,6 +240,14 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
         nums = [v for v in values if isinstance(v, (int, float))]
         return round(sum(nums) / len(nums), 2) if nums else None
 
+    def _model_call_count(stats: dict[str, Any]) -> int | float | None:
+        calls = stats.get("model_calls")
+        if isinstance(calls, (list, tuple)):
+            return len(calls)
+        if isinstance(calls, (int, float)):
+            return calls
+        return None
+
     exact_matches = sum(1 for r in records if r["score"]["exact_match"])
     abstained = sum(1 for r in records if r["score"]["abstained"])
     parsed_ok = sum(1 for r in records if r["parse_ok"])
@@ -249,7 +263,7 @@ def summarize_results(records: list[dict[str, Any]]) -> dict[str, Any]:
         "avg_elapsed_seconds": _avg([r["stats"].get("elapsed_seconds") for r in records]),
         "avg_input_tokens": _avg([r["stats"].get("input_tokens") for r in records]),
         "avg_output_tokens": _avg([r["stats"].get("output_tokens") for r in records]),
-        "avg_model_calls": _avg([r["stats"].get("model_calls") for r in records]),
+        "avg_model_calls": _avg([_model_call_count(r["stats"]) for r in records]),
         "tool_call_counts": dict(tool_counts),
         "categories": {
             cat: {
