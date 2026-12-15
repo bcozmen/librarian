@@ -1,0 +1,95 @@
+{
+  "total_questions": 100,
+  "total_elapsed_seconds": 1358.86,
+  "avg_elapsed_seconds": 13.59,
+  "total_input_tokens": 9237731,
+  "avg_input_tokens": 92377.3,
+  "max_input_tokens": 684584,
+  "total_output_tokens": 142784,
+  "avg_output_tokens": 1427.8,
+  "max_output_tokens": 6008,
+  "avg_model_calls": 5.75,
+  "max_model_calls": 19,
+  "tool_call_counts": {
+    "cypher_query": 447,
+    "vector_search": 29,
+    "fulltext_search": 210,
+    "resolve_date_range": 26,
+    "count_items": 3
+  },
+  "questions_with_ge_10_search_calls": 21,
+  "outcome_breakdown_manual_audit": {
+    "exact_or_correct": 48,
+    "close_or_partial": 23,
+    "wrong_due_to_unfinished_kb": 23,
+    "wrong_due_to_agent_or_prompt": 6
+  },
+  "categories": {
+    "hire_dates": {
+      "count": 24,
+      "avg_elapsed_seconds": 22.91,
+      "avg_input_tokens": 216545.8,
+      "avg_output_tokens": 2213.6
+    },
+    "meeting_occurrences": {
+      "count": 14,
+      "avg_elapsed_seconds": 6.42,
+      "avg_input_tokens": 30632.4,
+      "avg_output_tokens": 715.8
+    },
+    "meeting_organizer": {
+      "count": 8,
+      "avg_elapsed_seconds": 4.95,
+      "avg_input_tokens": 21256.9,
+      "avg_output_tokens": 596.9
+    },
+    "meeting_participants": {
+      "count": 8,
+      "avg_elapsed_seconds": 4.26,
+      "avg_input_tokens": 16344.8,
+      "avg_output_tokens": 509.0
+    },
+    "project_meetings": {
+      "count": 8,
+      "avg_elapsed_seconds": 8.07,
+      "avg_input_tokens": 38161.4,
+      "avg_output_tokens": 757.6
+    },
+    "cadence_meetings": {
+      "count": 8,
+      "avg_elapsed_seconds": 15.93,
+      "avg_input_tokens": 68269.1,
+      "avg_output_tokens": 1743.8
+    },
+    "boolean_meeting_type": {
+      "count": 7,
+      "avg_elapsed_seconds": 16.43,
+      "avg_input_tokens": 92191.9,
+      "avg_output_tokens": 1760.0
+    },
+    "topic_meetings": {
+      "count": 7,
+      "avg_elapsed_seconds": 11.19,
+      "avg_input_tokens": 39932.4,
+      "avg_output_tokens": 1300.3
+    },
+    "meeting_absences": {
+      "count": 7,
+      "avg_elapsed_seconds": 28.51,
+      "avg_input_tokens": 197566.7,
+      "avg_output_tokens": 3054.4
+    },
+    "employee_roster": {
+      "count": 5,
+      "avg_elapsed_seconds": 9.98,
+      "avg_input_tokens": 21053.0,
+      "avg_output_tokens": 1387.6
+    },
+    "corpus_counts": {
+      "count": 4,
+      "avg_elapsed_seconds": 2.67,
+      "avg_input_tokens": 11605.0,
+      "avg_output_tokens": 259.2
+    }
+  }
+}

@@ -1,0 +1,5 @@
+commit: edb53870c7b4092e87b7da7bcd0b5676451e46f9
+short: edb5387
+branch: main
+date: 2026-12-15 15:11:03 +0300
+subject: Add README.md, fix date parsing and enrich the prompt

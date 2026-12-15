@@ -1690,3 +1690,1311 @@ Model calls: 8
   Call 8: input 31631, output 373, total 32004
 End-to-end output tokens/second: 74.73
 --------------------------------------------------
+Question: How many employees started working at streamvibe studios before 21st January 2024?
+Answer: **Answer: 0 — there is no evidence of any employee who started before 21 January 2024.**
+
+Reasoning from the retrieved evidence:
+
+- **`:Person` nodes carry no start-date property** (only `name`, `email`, `job_title`, `company`, `seniority`), so hire dates cannot be read directly from the graph.
+- The only documents that explicitly state a new hire's start are all dated **2024‑03‑30**:
+  - `email_Content_format_specifications_92f6.txt` — "I started my new position at StreamVibe Studios this morning" (Michelle)
+  - `email_Subscriber_growth_tactics_f617.txt` — "Officially checking in for my first day at StreamVibe Studios" (Thomas Conceicao)
+  - `email_Creative_feedback_integration_403f.txt` — "today marks my first day at StreamVibe Studios" (Patricia Bouchet)
+  - `email_Engagement_measurement_tools_53ed.txt` / `email_Engagement_measurement_tools_b3c4.txt` — "First day at StreamVibe Studios" / "I just joined StreamVibe Studios as an employee" (Dennis Hardy) — also March
+  - `email_Content_approval_workflows_8905.txt` — "I'm new to StreamVibe Studios starting this week" (March 30)
+- A graph query over all documents dated before 2024‑01‑21 that mention StreamVibe/hired/onboarding returned 38 documents, but none is a start-date or new-hire announcement; they are ordinary operational emails written by people already on staff (e.g., `email_Multi-platform_publishing_protocols_4e68.txt`, 2024‑01‑09 — "I'm with StreamVibe Studios and have been for two years").
+
+So the count of employees starting at StreamVibe Studios before 21 January 2024 is **0 documented**; the earliest explicit start announcements found are all in late March 2024.
+Tool calls: [{"tool_call_id": "ByH29NGVEODgFtirSRkWCkUSMiHyFFol", "tool_name": "fulltext_search", "arguments": {"query": "start date new hire joining StreamVibe Studios", "top_k": 10, "rerank": false}}, {"tool_call_id": "juMipGaoQ7RmQ7gbEAtqSNNQqISVl9Qq", "tool_name": "vector_search", "arguments": {"query": "employee start date announcement first day at company", "top_k": 10, "rerank": true}}, {"tool_call_id": "a29NMFHICqw0WEKDl9VPhfSkFQLzvoug", "tool_name": "fulltext_search", "arguments": {"query": "\"started my new position\" OR \"first day\" OR \"joining the company\" OR \"new hire\" start date", "top_k": 10, "rerank": false}}, {"tool_call_id": "TeTxOoFF4ezFQOTv6votu8YkIT3GRNK6", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'started my new position' OR d.body CONTAINS 'I am new' OR d.body CONTAINS 'joining the company' OR d.body CONTAINS 'new position') RETURN d.file_name, d.subject, d.date, d.body LIMIT 200"}}, {"tool_call_id": "OpWoOaucal46jxliymSZE16nPsBCGbce", "tool_name": "fulltext_search", "arguments": {"query": "\"welcome\" new employee hired onboarding StreamVibe Studios", "top_k": 10, "rerank": false}}, {"tool_call_id": "i3EFarVNxUpgZtBpvfqziGV7vVljs7XV", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date < date('2024-01-21') AND (d.body CONTAINS 'StreamVibe' OR d.body CONTAINS 'employee' OR d.body CONTAINS 'hired' OR d.body CONTAINS 'onboard') RETURN d.file_name, d.subject, d.date, d.body LIMIT 50"}}]
+True Answer: 100
+--- Run statistics ---
+Elapsed: 14.63 s
+Input tokens: 80314
+Output tokens: 1299
+Total tokens: 81613
+Model calls: 6
+  Call 1: input 3794, output 202, total 3996
+  Call 2: input 9769, output 261, total 10030
+  Call 3: input 13017, output 112, total 13129
+  Call 4: input 14157, output 65, total 14222
+  Call 5: input 17226, output 104, total 17330
+  Call 6: input 22351, output 555, total 22906
+End-to-end output tokens/second: 88.81
+--------------------------------------------------
+Question: Who started working at streamvibe studios in quarter 1 of 2024?
+Answer: Based on the knowledge base, **8 employees self-reported starting at StreamVibe Studios on 2024-03-30 (within Q1 2024)**:
+
+| Name | Job title | Document |
+|---|---|---|
+| Michelle Fritsch | Marketing Specialist | email_Technical_production_standards_d1b4.txt — "I just joined StreamVibe Studios as an employee" |
+| Germaine Alcolea | Attorney | email_Multi-platform_publishing_protocols_4586.txt — "I just started working at StreamVibe Studios" |
+| Michelle Gregory | Marketing Specialist | email_Content_format_specifications_92f6.txt — "I started my new position at StreamVibe Studios this morning" |
+| Nathalie Miltenburg | Accountant | email_Engagement_measurement_tools_b3c4.txt — "I just joined StreamVibe Studios as an employee" |
+| Jeffrey Peixoto | Systems Administrator | email_Content_approval_workflows_8905.txt — "I'm new to StreamVibe Studios starting this week" |
+| Thomas Conceicao | Content Creator | email_Subscriber_growth_tactics_f617.txt — "checking in for my first day at StreamVibe Studios" |
+| Isabel Allain | Producer | email_Flight_delay_stories_5a09.txt — "I just joined StreamVibe Studios as an employee" |
+| Patricia Bouchet | Systems Administrator | email_Creative_feedback_integration_403f.txt — "today marks my first day at StreamVibe Studios" |
+
+Note: `:Person` nodes have no verified start-date property, so this list is based only on these self-declared email statements dated in Q1 2024; other new hires may exist in documents not matched by these phrases.
+Tool calls: [{"tool_call_id": "7DwYhtc4LOjsVdIQeFe3VggnhokEtSKc", "tool_name": "fulltext_search", "arguments": {"query": "streamvibe studios new hire start date", "top_k": 10}}, {"tool_call_id": "7UYULuZHEHOye9Q6D2jdcuaCo9m2U6t7", "tool_name": "vector_search", "arguments": {"query": "announcement of a new employee starting at StreamVibe Studios in early 2024", "top_k": 10}}, {"tool_call_id": "XXgMxxrsGIM844W3MAj6yEiu7rQnkOE3", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND d.body CONTAINS 'StreamVibe' AND (d.body CONTAINS 'just joined' OR d.body CONTAINS 'started my new position' OR d.body CONTAINS 'I am new to' OR d.body CONTAINS 'starting this week' OR d.body CONTAINS 'first day' OR d.body CONTAINS 'new hire' OR d.body CONTAINS 'welcome')\nOPTIONAL MATCH (p:Person)-[:SENT]->(d)\nRETURN d.file_name, d.subject, d.date, p.name AS sender, p.job_title AS title LIMIT 50"}}, {"tool_call_id": "cdyNetdCJBNKpO6i5YzBsFndGrvbRjhC", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'joined StreamVibe' OR d.body CONTAINS 'joined the company' OR d.body CONTAINS 'joined as a' OR d.body CONTAINS 'started working at' OR d.body CONTAINS 'started my new' OR d.body CONTAINS 'I am new to' OR d.body CONTAINS \"I'm new to\" OR d.body CONTAINS 'starting this week' OR d.body CONTAINS 'first day' OR d.body CONTAINS 'welcome to the team')\nOPTIONAL MATCH (p:Person)-[:SENT]->(d)\nRETURN d.file_name, d.subject, d.date, p.name AS sender, p.job_title AS title LIMIT 50"}}, {"tool_call_id": "q50sUSgEXgD2au7MFct8NpYlUJ1lCbhc", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name IN ['email_Technical_production_standards_d1b4.txt','email_Multi-platform_publishing_protocols_4586.txt','email_Content_format_specifications_92f6.txt','email_Engagement_measurement_tools_b3c4.txt','email_Content_approval_workflows_8905.txt','email_Subscriber_growth_tactics_f617.txt','email_Flight_delay_stories_5a09.txt','email_Creative_feedback_integration_403f.txt']\nOPTIONAL MATCH (p:Person)-[:SENT]->(d)\nRETURN d.file_name, p.name AS sender, p.job_title AS title, substring(d.body, 0, 700) AS excerpt LIMIT 50"}}]
+True Answer: ['Germana Kroll', 'Elin Echeverria', 'Ingried Renteria', 'Michelle Gregory', 'Patricia Bouchet', 'Jean Valentine', 'Isabel Allain', 'Dennis Hardy', 'Thomas Conceicao', 'Adelina Traore', 'Elizabeth Mispelen', 'Germaine Alcolea', 'Erika Giovine', 'Ronald Olsson', 'Michelle Robertson', 'Jeffrey Peixoto', 'Phileine Goncalves', 'James Berg', 'Nathalie Miltenburg', 'Elizabeth Zecchini', 'Brenda Hurst', 'Michelle Fritsch']
+--- Run statistics ---
+Elapsed: 12.28 s
+Input tokens: 48590
+Output tokens: 1270
+Total tokens: 49860
+Model calls: 5
+  Call 1: input 3791, output 159, total 3950
+  Call 2: input 9699, output 313, total 10012
+  Call 3: input 10503, output 212, total 10715
+  Call 4: input 11416, output 191, total 11607
+  Call 5: input 13181, output 395, total 13576
+End-to-end output tokens/second: 103.38
+--------------------------------------------------
+Question: Who organized the working session: adaptive bitrate optimization meeting?
+Answer: **Luciano Richards** organized the "Working Session: adaptive bitrate optimization" meetings.
+
+Evidence:
+- `calendar_invite_luciano_richards_fe63.txt` (2024-01-24) — organizer: Luciano Richards; attendee: Declan Pisano
+- `calendar_invite_luciano_richards_c151.txt` (2024-02-21) — organizer: Luciano Richards; attendee: Declan Pisano
+- `calendar_invite_luciano_richards_ec73.txt` (2024-03-06) — organizer: Luciano Richards; attendee: Declan Pisano
+
+Note: two other documents carry the same subject (`agenda_Task_Documentation_and_Handover_6fcb.txt`, 2024-02-07, and `agenda_Task_Ownership_and_Accountability_06f4.txt`, 2024-03-20) but have no recorded organizer relationship in the graph; their agendas are addressed to Declan, consistent with Luciano's series.
+
+Other similarly-named series have different organizers (e.g., "Adaptive bitrate configuration – Work Session" by Reiner Vieira; "Adaptive bitrate profile integration – Work Session" by Gabriel Hultgren; "Working Session: adaptive bitrate analysis" by Ann-Louise Hill).
+Tool calls: [{"tool_call_id": "LXOHtBVr2WVwnLQF0FBkbniZNvula1yV", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.subject) CONTAINS 'adaptive bitrate' OPTIONAL MATCH (p:Person)-[:ORGANIZED]->(d) RETURN d.file_name, d.subject, d.date, p.name AS organizer LIMIT 50"}}, {"tool_call_id": "xoifyD8BfQZ656UkVJ2ejbFlnmcBr7Gn", "tool_name": "fulltext_search", "arguments": {"query": "adaptive bitrate optimization working session", "top_k": 10}}, {"tool_call_id": "lVVcT4MEPAw1dmVCjwoMKcrP63rSN4Jp", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject = 'Working Session: adaptive bitrate optimization' OPTIONAL MATCH (p:Person)-[:ORGANIZED]->(d) OPTIONAL MATCH (a:Person)-[:ATTENDED]->(d) RETURN d.file_name, d.date, p.name AS organizer, a.name AS attendee LIMIT 50"}}]
+True Answer: Luciano Richards
+--- Run statistics ---
+Elapsed: 5.76 s
+Input tokens: 21852
+Output tokens: 714
+Total tokens: 22566
+Model calls: 3
+  Call 1: input 3783, output 175, total 3958
+  Call 2: input 8691, output 230, total 8921
+  Call 3: input 9378, output 309, total 9687
+End-to-end output tokens/second: 123.91
+--------------------------------------------------
+Question: Who attended the cross-facility implementation validation discussion meeting?
+Answer: The meeting is the agenda document **agenda_Dependency_and_Blocker_Resolution_a8bc.txt** — subject "Cross-facility implementation validation Discussion", dated 2024-03-08.
+
+Participants recorded in the graph for that document:
+- **Michelle Barbier** (Content Creator) — SENT the agenda (organizer/sender)
+- **Raymond Reeves** (Content Creator) — RECEIVED the agenda (attendee)
+
+The agenda body is addressed to Ray and describes a biweekly task meeting between the two of them focused on dependency and blocker resolution for the cross-facility implementation validation project, so it appears to be a two-person meeting. No ATTENDED-type relationships exist for this document beyond the sender/receiver edges.
+Tool calls: [{"tool_call_id": "JKBrn9kGfsC12DrZ2bCSLNLzeNlpTb58", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'validat' AND d.subject CONTAINS 'facil' RETURN d.file_name, d.subject, d.date LIMIT 50"}}, {"tool_call_id": "7PPg2iTkNBFP5wOuIZnL56fxoaTznT0x", "tool_name": "fulltext_search", "arguments": {"query": "cross-facility implementation validation"}}, {"tool_call_id": "CwXU8m2ddDVabO8uVVHt6XNdBJHyqmhn", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject = 'Cross-facility implementation validation Discussion' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, p.name AS person, p.job_title AS title, type(r) AS rel LIMIT 50"}}]
+True Answer: ['Raymond Reeves', 'Michelle Barbier']
+--- Run statistics ---
+Elapsed: 3.78 s
+Input tokens: 18358
+Output tokens: 466
+Total tokens: 18824
+Model calls: 3
+  Call 1: input 3784, output 150, total 3934
+  Call 2: input 7160, output 114, total 7274
+  Call 3: input 7414, output 202, total 7616
+End-to-end output tokens/second: 123.15
+--------------------------------------------------
+Question: What meetings are linked to production budget template standardization & automation system?
+Answer: Based on the evidence retrieved, the project referenced by "production budget template standardization & automation" appears as **"Production Budget Template Library & Automated Variance Reporting System"**, and exactly one meeting document is linked to it:
+
+**Meeting minute — Quality Assurance and Testing Review** (2024-03-18)
+- file_name: `meeting_minute_Quality_Assurance_and_Testing_Review_101d.txt`
+- subject: "Production Budget Template Library & Automated Variance Reporting System Project Meeting"
+- Sent by Gilles Robinson; recipients: Jakob Andersson, Lisa Wilson, Sophia Cortez, Stephane Huerta, Svetlana Wiek
+- Content: review of deliverables — deployment performance documentation (~70%), incident response deployment (~43%), deployment execution verification, multi-studio playbook distribution, and readiness assessments for launch.
+
+No other documents in the knowledge base contain the "Automated Variance Reporting System" phrase, so this is the only meeting tied to that system. Related-but-distinct production-budget projects (e.g., "Production Budget Template Library & Standardization Planning," "& Cost Code System Implementation," "& Cost Tracking System," "& Estimation Tool Planning," "Production Budget Tracking Dashboard," "Production Budget Reconciliation & Close-Out System") are separate initiatives, not the automation system.
+Tool calls: [{"tool_call_id": "FtrPMqn0IgQTS3nnPm4YS5JZl600vdNP", "tool_name": "fulltext_search", "arguments": {"query": "production budget template standardization automation", "rerank": true, "top_k": 10}}, {"tool_call_id": "V1CrkLYRgiHa7h802hUxPJZC2GmxPd8V", "tool_name": "vector_search", "arguments": {"query": "production budget template standardization and automation system meetings", "top_k": 10}}, {"tool_call_id": "ukTovmiJBPo9AB2oEZ2wfYNiSicaPWHC", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Automated Variance Reporting System' OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, collect(p.name) AS attendees LIMIT 50"}}, {"tool_call_id": "PMQicuNpzBNHPgGBl1KvjyjYjDGExc2j", "tool_name": "fulltext_search", "arguments": {"query": "\"Automated Variance Reporting System\"", "top_k": 20, "rerank": false}}, {"tool_call_id": "WQorSX7Ow5gn0EexLWHXFRwaSeOBOOqz", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document {file_name: 'meeting_minute_Quality_Assurance_and_Testing_Review_101d.txt'}) OPTIONAL MATCH (p:Person)-[r]->(d) RETURN p.name AS person, type(r) AS rel LIMIT 50"}}]
+True Answer: []
+--- Run statistics ---
+Elapsed: 11.45 s
+Input tokens: 38966
+Output tokens: 815
+Total tokens: 39781
+Model calls: 4
+  Call 1: input 3786, output 128, total 3914
+  Call 2: input 11133, output 228, total 11361
+  Call 3: input 11872, output 105, total 11977
+  Call 4: input 12175, output 354, total 12529
+End-to-end output tokens/second: 71.20
+--------------------------------------------------
+Question: Which monthly meetings discussed Financial Performance and Budget Review in January of 2024?
+Answer: In January 2024, only one occurrence of that recurring meeting series is present:
+
+**Meeting minutes — "Leadership Review" (2024-01-02)**
+- File: `meeting_minute_Financial_Performance_and_Budget_Review_484c.txt`, dated 2024-01-02, sent by Flor Wauthier (Chief Financial Officer).
+- Attendees listed in the minutes: Javi Vallin (CEO), Flor Wauthier (CFO), Elena Kristoffersson (CTO).
+- Topics covered: securing budget approval for the Multi-Platform License Agreement Template Library and finalizing resource allocation; setting up cost centers/tracking for the Creator Portfolio & Skills Tracking Platform; status of Project NW&RRD (~24% complete), the YouTube CDN Failover Automation System talent pool, and the Series Delivery Specification Template Library (~16% through). It notes the need for clearer checkpoints against financial targets and a follow-up on the budget allocation plan.
+
+Note: the same series recurs later — an agenda for the "Leadership Review" appears on 2024-03-04 (`agenda_Financial_Performance_and_Budget_Review_8956.txt`, also sent by Flor Wauthier), but that falls outside January 2024. January's budget-related items otherwise (e.g., `agenda_Resource_and_Budget_Status_7101.txt` on 2024-01-04, `agenda_Project_Retrospective_and_Lessons_Learned_d217.txt` on 2024-01-08) are project status updates, not the Financial Performance and Budget Review leadership meeting.
+Tool calls: [{"tool_call_id": "wINirh8SvpE4UQY0BgI8LmdvdVoaoaH9", "tool_name": "resolve_date_range", "arguments": {"period": "January 2024"}}, {"tool_call_id": "cbg0j3Sa1C5Nzi6PvhlUDdmgw721S1x5", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-01-31') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date LIMIT 200"}}, {"tool_call_id": "GFbuX83v0JAUbMbWoDuTYKhYPuCRj0ki", "tool_name": "fulltext_search", "arguments": {"query": "Financial Performance Budget Review", "top_k": 10}}, {"tool_call_id": "8y6VhO5iU5ReALfgWRZDCp8QwQ65Ek34", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-01-31') AND (d.file_name CONTAINS 'Financial' OR d.subject CONTAINS 'Financial' OR d.file_name CONTAINS 'Budget' OR d.subject CONTAINS 'Budget') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date LIMIT 200"}}, {"tool_call_id": "phsfyicKXzlLndMALUkAZOTegaCK5Hab", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Financial_Performance_and_Budget_Review' RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, (p)-[:ATTENDED]->(d) AS attended ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "r6AmDdfhX5XfcernGn86BmX3CJab44uJ", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-01-31') AND d.file_name CONTAINS 'Financial_Performance' RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, p.name AS attendee, p.job_title AS title LIMIT 200"}}, {"tool_call_id": "ewCi0mvi1SOMyFw649HqzkdhEM23U9Eh", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Financial_Performance_and_Budget_Review' OPTIONAL MATCH (person:Person)-[:ATTENDED]->(d) RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, person.name AS attendee, person.job_title AS title ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "aFsLhPRAIerkIsctJvmleNopRkXutTL9", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Financial_Performance_and_Budget_Review' OPTIONAL MATCH (person:Person)-[:SENT]->(d) RETURN d.file_name AS file_name, person.name AS sender, person.job_title AS title LIMIT 20"}}]
+True Answer: ['Leadership Review']
+--- Run statistics ---
+Elapsed: 12.46 s
+Input tokens: 87543
+Output tokens: 1483
+Total tokens: 89026
+Model calls: 6
+  Call 1: input 3790, output 146, total 3936
+  Call 2: input 11916, output 226, total 12142
+  Call 3: input 17317, output 325, total 17642
+  Call 4: input 17887, output 100, total 17987
+  Call 5: input 18192, output 234, total 18426
+  Call 6: input 18441, output 452, total 18893
+End-to-end output tokens/second: 119.05
+--------------------------------------------------
+Question: How many occurrences of the music licensing database & verification system planning meeting were there?
+Answer: There was **1 occurrence** of the "Music Licensing Database & Verification System Planning" meeting in this knowledge base:
+
+- `agenda_Risk_Management_and_Mitigation_Discussion_8703.txt` — subject "Music Licensing Database & Verification System Planning", dated 2024-03-29 (a risk management and mitigation discussion for the project, organized by Beverley with Luciano, Declan, Gustav Overdijk, Maximilian Rocca, Azra Demir, Megan, Christie, and Darko Oostendorp).
+
+For context, related music-licensing meetings exist under slightly different subjects (e.g., "Music Licensing Verification Portal Planning" ×2, "Music Licensing Verification Database Build Status Update" ×3), but only one document carries this exact subject line.
+Tool calls: [{"tool_call_id": "j0HFu74VfmvNMxscsgNOTDL5uBG7xXMU", "tool_name": "fulltext_search", "arguments": {"query": "\"music licensing database\" verification system planning meeting", "rerank": false, "top_k": 10}}, {"tool_call_id": "Hx9GEfoyXiPWzwdC1SLhFSMXKNhqZHVq", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'music licensing' OR d.file_name CONTAINS 'music licensing' RETURN d.file_name, d.subject, d.date LIMIT 50"}}, {"tool_call_id": "4c8arrs9Cs5ahR4n2UZSPvY2FV8rBEzW", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Music Licensing Database & Verification System Planning' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "roOLS0hGbpfSsHMFOldCburiq3fXWxY3", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Music Licensing Database' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "0VCZ2C7mFCyyIBNMIeMCAqyvVHIysizT", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Verification System' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "Z2wflb5XXqZIjFT5bmD2fOAndWoU7Mkj", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Music Licensing' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 200"}}]
+True Answer: 1
+--- Run statistics ---
+Elapsed: 7.49 s
+Input tokens: 46690
+Output tokens: 963
+Total tokens: 47653
+Model calls: 6
+  Call 1: input 3788, output 162, total 3950
+  Call 2: input 8140, output 190, total 8330
+  Call 3: input 8332, output 62, total 8394
+  Call 4: input 8520, output 204, total 8724
+  Call 5: input 8707, output 146, total 8853
+  Call 6: input 9203, output 199, total 9402
+End-to-end output tokens/second: 128.54
+--------------------------------------------------
+Question: How many times did the cross-studio competency alignment review meeting take place during Q1 of 2024?
+Answer: **1 occurrence.**
+
+The only document in the knowledge base with the subject "Cross-studio competency alignment Review" is the meeting held on **2024-03-27** (`calendar_invite_courtney_reeves_6d84.txt`), which falls within Q1 2024 (2024-01-01 → 2024-03-31). It was organized by Courtney Reeves, with attendees recorded as Courtney Reeves and Michelle Barbier.
+
+Note: other documents mention the cross-studio competency alignment initiative (e.g., `email_Multi-platform_publishing_protocols_aaa4.txt`, `email_Creative_brief_requirements_153f.txt`, `email_Editorial_workflow_optimization_9635.txt`), but none of these are review-meeting records — they reference the project/assignments rather than meeting occurrences.
+Tool calls: [{"tool_call_id": "7By2SeWz4jRzAD2ghDfcrh5SHJg6PhKq", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "ov6cbmv9nkoVUtG6leCxSJIXO6ycnuVu", "tool_name": "fulltext_search", "arguments": {"query": "cross-studio competency alignment review", "rerank": false}}, {"tool_call_id": "kdm4yhzAje98gYS64jaD7v0UzCP90Tx4", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject = 'Cross-studio competency alignment Review' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "vPh7jaEPfheUfGdhqkjGhhF4PVBMaTJz", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'competency alignment' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "qEBkdk9ni4FQaEjfHhADGqfBv8wnhNQF", "tool_name": "fulltext_search", "arguments": {"query": "\"Cross-studio competency alignment\"", "rerank": false, "top_k": 30}}, {"tool_call_id": "Xmk3x6O3RZXRRS86SU0ssGA2sf1ZnkEg", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'competency alignment' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, p.name AS person, type(r) AS rel LIMIT 200"}}]
+True Answer: 1
+--- Run statistics ---
+Elapsed: 6.15 s
+Input tokens: 43775
+Output tokens: 761
+Total tokens: 44536
+Model calls: 6
+  Call 1: input 3796, output 133, total 3929
+  Call 2: input 6998, output 64, total 7062
+  Call 3: input 7183, output 90, total 7273
+  Call 4: input 7366, output 120, total 7486
+  Call 5: input 8904, output 161, total 9065
+  Call 6: input 9528, output 193, total 9721
+End-to-end output tokens/second: 123.74
+--------------------------------------------------
+Question: Did any task meetings occur about career development discussion between January 11 and February 19, 2024?
+Answer: I'll search the knowledge graph for meetings in that date range.Yes — 15 documents referencing career development fell in that window, all of them career-development or skill-growth meeting records (agendas and meeting minutes):
+
+**Agendas (Career Development Discussion)**
+- `agenda_Career_Development_Discussion_d4a5.txt` — Michelle Lopez x Elizabeth Mol Meeting (2024-01-11)
+- `agenda_Career_Development_Discussion_9fd2.txt` — Martino Bramante x Elizabeth Mol Meeting (2024-01-18)
+- `agenda_Career_Development_Discussion_0048.txt` — Julia Flynn <> Zoey Dupuy 1:1 (2024-02-02)
+- `agenda_Career_Development_Discussion_86ff.txt` — Zoey Dupuy x Jennifer Anthony Meeting (2024-02-02)
+- `agenda_Career_Development_Discussion_e08a.txt` — Lucca Trub x Jose Antonio Centeno Meeting (2024-02-02)
+- `agenda_Career_Development_Discussion_804c.txt` — Beverley Trujillo x Caleb Lane Meeting (2024-02-06)
+- `agenda_Career_Development_Discussion_addd.txt` — Jose Antonio Centeno & Aida Casale Check-in (2024-02-08)
+
+**Meeting minutes (Career Development Discussion)**
+- `meeting_minute_Career_Development_Discussion_d4a5.txt` — Michelle Lopez x Elizabeth Mol Meeting (2024-01-11)
+- `meeting_minute_Career_Development_Discussion_697d.txt` — Jose Antonio Centeno & Aida Casale Check-in (2024-02-01)
+- `meeting_minute_Career_Development_Discussion_e96f.txt` — Gaelle Begum <> Charlene Berends 1:1 (2024-01-29)
+- `meeting_minute_Career_Development_Discussion_906f.txt` — Aurore Swart + Marcelo Vincent Sync (2024-01-26)
+- `meeting_minute_Career_Development_Discussion_bada.txt` — Raymond Reeves <> Michele Pieper (2024-01-25)
+- `meeting_minute_Career_Development_Discussion_375d.txt` — Gaelle Begum <> Charlene Berends 1:1 (2024-02-19)
+
+**Related skill-growth/training records**
+- `meeting_minute_Skill_Growth_and_Training_Opportunities_de96.txt` — Amir Lee <> Linda Rodriguez 1:1 (2024-01-22)
+- `agenda_Skill_Growth_and_Training_Opportunities_b352.txt` — Robert Battisti & Nadine Barros Check-in (2024-01-31)
+- `agenda_Skill_Growth_and_Training_Opportunities_f855.txt` — Mariechen Piret <> Aurore Swart (2024-02-09)
+
+The agendas confirm the theme explicitly, e.g. the Julia Flynn/Zoey Dupuy agenda: "chat about your career development and where you're headed," and the Jose Antonio Centeno/Lucca Trub agenda: "discuss your career development and how we can support your growth within the team."
+
+Note: these matches were found via keyword text matching (subject/body containing "career") within the Jan 11 – Feb 19, 2024 date range, so it's not necessarily every such meeting in the period.
+Tool calls: [{"tool_call_id": "zIxY9PIah5GlfZaUqXHqBEJs75kuh92E", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-11') AND d.date <= date('2024-02-19') AND (toLower(d.subject) CONTAINS 'career' OR toLower(d.body) CONTAINS 'career') RETURN d.file_name, d.subject, d.date LIMIT 50"}}, {"tool_call_id": "WwXf7LWqWiQK6iBSps21Eb4VmbaVaeHn", "tool_name": "fulltext_search", "arguments": {"query": "career development", "top_k": 10, "rerank": false}}]
+True Answer: False
+--- Run statistics ---
+Elapsed: 7.41 s
+Input tokens: 11823
+Output tokens: 1079
+Total tokens: 12902
+Model calls: 2
+  Call 1: input 3798, output 227, total 4025
+  Call 2: input 8025, output 852, total 8877
+End-to-end output tokens/second: 145.57
+--------------------------------------------------
+Question: What were the titles of the meetings about team dynamics and collaboration feedback that occurred in quarter 1 of 2024?
+Answer: In Q1 2024 (2024‑01‑01 → 2024‑03‑31) there were **32 documents** filed under "Team_Dynamics_and_Collaboration_Feedback" — 16 agendas and 16 meeting minutes — covering **23 distinct meeting titles**:
+
+| Meeting title (subject) | Date(s) |
+|---|---|
+| Raymond Reeves <> Michele Pieper | 2024‑01‑11, 2024‑01‑18, 2024‑02‑01, 2024‑03‑14 |
+| Michelle Lopez x Elizabeth Mol Meeting | 2024‑01‑25, 2024‑02‑15, 2024‑02‑29 |
+| Beverley Trujillo x Caleb Lane Meeting | 2024‑01‑02, 2024‑01‑23 |
+| Justin Anderson + Charlene Berends Sync | 2024‑01‑08, 2024‑03‑18 |
+| Luis Angel Pincherle <> Jose Antonio Centeno | 2024‑01‑25, 2024‑02‑15 |
+| Martino Bramante x Elizabeth Mol Meeting | 2024‑01‑25, 2024‑02‑08 |
+| Jose Antonio Centeno & Aida Casale Check-in | 2024‑02‑15, 2024‑03‑21 |
+| Zoey Dupuy x Jennifer Anthony Meeting | 2024‑01‑19 |
+| Gaelle Begum <> Charlene Berends 1:1 | 2024‑01‑22 |
+| Beverley Trujillo <> Maximilian Rocca 1:1 | 2024‑01‑24 |
+| Elizabeth Mol + Thomas Barnett Sync | 2024‑01‑25 |
+| Ugo Huls x Zoey Dupuy Meeting | 2024‑01‑26 |
+| Zoey Dupuy <> Birgitta Martins | 2024‑02‑01 |
+| Zoey Dupuy <> Reiner Vieira 1:1 | 2024‑02‑02 |
+| Constance Reeves <> Linda Rodriguez 1:1 | 2024‑02‑05 |
+| Mariechen Piret <> Aurore Swart | 2024‑02‑16 |
+| Beverley Trujillo <> Luciano Richards 1:1 | 2024‑02‑21 |
+| Elizabeth Allan x Elizabeth Gaytan Meeting | 2024‑02‑22 |
+| Ann-Louise Hill <> Aurore Swart | 2024‑03‑01 |
+| Amir Lee <> Linda Rodriguez 1:1 | 2024‑03‑04 |
+| Robert Battisti & Luara Dussen Check-in | 2024‑03‑06 |
+| James Silva <> Elizabeth Allan 1:1 | 2024‑03‑07 |
+
+Note: a related cross-functional collaboration meeting in the period is "Process Improvement Team All-Hands" (meeting_minute_Cross-Functional_Collaboration_Update_3b20.txt, 2024‑02‑05), which is not part of the Team Dynamics series.
+Tool calls: [{"tool_call_id": "6OeEOyWE4c7zEeWKAhc7dd4YdOnY0MO1", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "pYv3GEiGVWzNXAwmm0RJ33kazctSL91b", "tool_name": "fulltext_search", "arguments": {"query": "team dynamics collaboration feedback", "top_k": 20, "rerank": true}}, {"tool_call_id": "of1o89q6o1ViokZtNL91np4g36L95C43", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND d.file_name CONTAINS 'Team_Dynamics_and_Collaboration_Feedback' RETURN d.file_name, d.subject, labels(d) AS doc_labels, d.date ORDER BY d.date LIMIT 200"}}]
+True Answer: ['Raymond Reeves <> Michele Pieper', 'Beverley Trujillo x Caleb Lane Meeting', 'Elena Kristoffersson + Shari Monti Sync', 'Robert Battisti & Luara Dussen Check-in', 'Beverley Trujillo <> Maximilian Rocca 1:1', 'Luis Angel Pincherle <> Jose Antonio Centeno', 'Beverley Trujillo <> Luciano Richards 1:1', 'Michelle Lopez x Elizabeth Mol Meeting', 'Beverley Trujillo + Azra Demir Sync', 'Justin Anderson + Charlene Berends Sync', 'Elizabeth Allan x Elizabeth Gaytan Meeting', 'Zoey Dupuy <> Birgitta Martins', 'Ann-Louise Hill <> Aurore Swart', 'James Silva <> Elizabeth Allan 1:1', 'Amir Lee <> Linda Rodriguez 1:1', 'Zoey Dupuy <> Reiner Vieira 1:1', 'Zoey Dupuy x Jennifer Anthony Meeting', 'Gaelle Begum <> Charlene Berends 1:1', 'Constance Reeves <> Linda Rodriguez 1:1', 'Martino Bramante x Elizabeth Mol Meeting', 'Elizabeth Mol + Thomas Barnett Sync', 'Jose Antonio Centeno & Aida Casale Check-in', 'Jose Antonio Centeno x Sebastiao Reising Meeting', 'Mariechen Piret <> Aurore Swart', 'Ugo Huls x Zoey Dupuy Meeting']
+--- Run statistics ---
+Elapsed: 16.78 s
+Input tokens: 26421
+Output tokens: 1672
+Total tokens: 28093
+Model calls: 3
+  Call 1: input 3798, output 211, total 4009
+  Call 2: input 9790, output 200, total 9990
+  Call 3: input 12833, output 1261, total 14094
+End-to-end output tokens/second: 99.61
+--------------------------------------------------
+Question: Who didn't attend all meetings in the series for the netflix content placement negotiation framework project meeting meeting?
+Answer: I'll look for the meeting series in the graph.**No one — there is no multi-meeting series for this project in the knowledge base.**
+
+A search of both the graph and full-text index finds only one document whose subject matches the "Netflix Content Placement Negotiation Framework Project Meeting" series:
+
+- `agenda_Quality_Assurance_and_Testing_Review_4b53.txt` — subject "Netflix Content Placement Negotiation Framework Project Meeting", dated **2024-03-06**
+
+People linked to that document:
+
+| Person | Job title | Relationship |
+|---|---|---|
+| Linda Rodriguez | Marketing Specialist | SENT (organizer) |
+| Amir Lee | Marketing Specialist | RECEIVED |
+| Constance Reeves | Marketing Specialist | RECEIVED |
+
+Because this is a single occurrence rather than a recurring series, there are no attendance records to compare across meetings (no `:ATTENDED` edges exist on this document), so the question of who missed a meeting cannot be answered. The closest evidence is that Amir Lee and Constance Reeves received the agenda from Linda Rodriguez; any meeting minutes or follow-up occurrences for this project series are not present in the retrieved records, so their absence cannot be confirmed as attendance gaps.
+Tool calls: [{"tool_call_id": "ZEUymlgHXwbOaDxKNaTbfSCjZWUoUA3t", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'netflix' OR d.file_name CONTAINS 'netflix' RETURN d.file_name, d.subject, d.date LIMIT 50"}}, {"tool_call_id": "PYXCHftQiuiSumnuaShjh9NbBJZjXw07", "tool_name": "fulltext_search", "arguments": {"query": "netflix content placement negotiation framework"}}, {"tool_call_id": "Heyeqbx7LkqgfD1Qs7z59gZcflpzA13o", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.subject) CONTAINS 'netflix content placement negotiation framework' RETURN d.file_name, d.subject, d.date, labels(d) ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "01WXDHO6vuYrz9yBeAfWXwzzPsZp67pQ", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.subject) CONTAINS 'content placement' RETURN d.file_name, d.subject, d.date LIMIT 50"}}, {"tool_call_id": "AHyOc4jrGEKWawyx799oryzMY5LTIlaH", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document {file_name:'agenda_Quality_Assurance_and_Testing_Review_4b53.txt'}) OPTIONAL MATCH (p:Person)-[r]->(d) RETURN p.name, p.job_title, type(r) LIMIT 50"}}, {"tool_call_id": "yuqDnmHQp5xXFVPZTUlDTadzaWBsoz27", "tool_name": "fulltext_search", "arguments": {"query": "\"Netflix Content Placement Negotiation Framework Project Meeting\"", "top_k": 20, "rerank": false}}]
+True Answer: []
+--- Run statistics ---
+Elapsed: 9.16 s
+Input tokens: 39746
+Output tokens: 1237
+Total tokens: 40983
+Model calls: 5
+  Call 1: input 3793, output 158, total 3951
+  Call 2: input 8430, output 230, total 8660
+  Call 3: input 8824, output 81, total 8905
+  Call 4: input 9080, output 335, total 9415
+  Call 5: input 9619, output 433, total 10052
+End-to-end output tokens/second: 135.08
+--------------------------------------------------
+Question: How many employees started working at streamvibe studios after March 15th, 2024?
+Answer: **9 employees** announced they started at StreamVibe Studios after March 15, 2024 (all self-reported in emails dated 2024-03-30):
+
+| Name | Evidence file |
+|---|---|
+| Michelle Fritsch | email_Technical_production_standards_d1b4.txt — "I just joined StreamVibe Studios as an employee" |
+| Michelle Gregory | email_Content_format_specifications_92f6.txt — "I started my new position at StreamVibe Studios this morning" |
+| Nathalie Miltenburg | email_Engagement_measurement_tools_b3c4.txt — "I just joined StreamVibe Studios as an employee" |
+| Jeffrey Peixoto | email_Content_approval_workflows_8905.txt — "I'm new to StreamVibe Studios starting this week" |
+| Thomas Conceicao | email_Subscriber_growth_tactics_f617.txt — "Officially checking in for my first day at StreamVibe Studios" |
+| Elin Echeverria | email_Editorial_workflow_optimization_ffa8.txt — "starting at StreamVibe Studios today" |
+| Isabel Allain | email_Flight_delay_stories_5a09.txt — "I just joined StreamVibe Studios as an employee" |
+| Brenda Hurst | email_Multi-platform_publishing_protocols_a48a.txt — "I've accepted a position with StreamVibe Studios starting today" |
+| Patricia Bouchet | email_Creative_feedback_integration_403f.txt — "today marks my first day at StreamVibe Studios" |
+
+Notes: the graph has no start-date property on :Person nodes, so this is derived only from self-reported announcements in documents — other hires may not appear in any document. Also, several later emails mention joining a *team* (e.g., Elizabeth Mispelen joining the Vendor Management Team, Dennis Hardy joining the Facilities Team, Jean Valentine starting at Facilities Team) rather than joining the company, and I excluded those from the count.
+Tool calls: [{"tool_call_id": "T3YZOvMqybJ73GS0KEW9OROOjggJUeUA", "tool_name": "fulltext_search", "arguments": {"query": "new hire start date Streamvibe Studios", "top_k": 10, "rerank": false}}, {"tool_call_id": "rlf2Z2Aa3zkoJ2HFnTjthG4BiZcM5ACt", "tool_name": "fulltext_search", "arguments": {"query": "first day onboarding joining the company", "top_k": 10, "rerank": false}}, {"tool_call_id": "9UfFPnHZX29Czl0rGkDdciAioksnLFKT", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'new position' OR d.body CONTAINS 'starting this' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'joined') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "fqRQdQ6V7vsIVcLdkQvr5LcTjuAIFLtm", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND (d.body CONTAINS 'first day at StreamVibe' OR d.body CONTAINS 'new position at StreamVibe' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'starting this Monday' OR d.body CONTAINS 'starting this week' OR d.body CONTAINS 'I'm new') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN d.file_name, p.name AS sender, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "y9Fqgg2DftlY0UU5OvYnwqaexXKB7Su4", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND (d.body CONTAINS 'first day at StreamVibe' OR d.body CONTAINS 'new position at StreamVibe' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'starting this Monday' OR d.body CONTAINS 'starting this week' OR d.body CONTAINS 'I am new') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN d.file_name, p.name AS sender, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "wYl33quAqGscN127fLR1SwxkClhGXLRo", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'new position' OR d.body CONTAINS 'I am new' OR d.body CONTAINS 'started my new' OR d.body CONTAINS 'joined' OR d.body CONTAINS 'starting this' OR d.body CONTAINS 'new hire' OR d.body CONTAINS 'onboarding') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN d.file_name, p.name AS sender, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "4kKtt2Tq4mCHV8THQsCtmJzpsIaGZvQY", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'new position' OR d.body CONTAINS 'starting this' OR d.body CONTAINS 'I am new' OR d.body CONTAINS 'joined') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN d.file_name, p.name AS sender, d.subject, d.date, substring(d.body, 0, 3000) AS body ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "KcjEyKz5TqkWNC7h7yoCGAElG8uqLlUr", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND (d.body CONTAINS 'first day at StreamVibe' OR d.body CONTAINS 'joined StreamVibe Studios as an employee' OR d.body CONTAINS 'started my new position at StreamVibe' OR d.body CONTAINS 'new to StreamVibe Studios starting' OR d.body CONTAINS 'joined Vendor Management Team starting this Monday' OR d.body CONTAINS 'joined Vendor Management Team and wanted to introduce myself') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN d.file_name, p.name AS sender, d.subject, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "nlJ3hHK6y9rS06oJ7x2J9nmzT4CkSD8J", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND (d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'joined StreamVibe Studios as an employee' OR d.body CONTAINS 'starting this')) RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "HrsdLyGwcZ6OKBPABZky3qjLCnP7l8yS", "tool_name": "fulltext_search", "arguments": {"query": "\"welcome\" new employee joining StreamVibe Studios announcement", "top_k": 10, "rerank": false}}, {"tool_call_id": "ZxllMCez61LmPL9reeztwTAAJf6KxXqn", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND d.body CONTAINS 'Facilities Team' OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN d.file_name, p.name AS sender, d.subject, d.date, substring(d.body, 0, 2500) AS body LIMIT 200"}}, {"tool_call_id": "zND7Q5mfsLmidcG7md2QPxNgeYiqro5h", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'first day at StreamVibe' OR d.body CONTAINS 'joined StreamVibe Studios as an employee' OR d.body CONTAINS 'started my new position at StreamVibe' OR d.body CONTAINS 'new to StreamVibe Studios starting') RETURN max(d.date) AS latest, count(d) AS docs"}}, {"tool_call_id": "gMunxOf59LabhbPsBOJaDwllsytNG72a", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) RETURN max(d.date) AS latest_doc_date, count(d) AS total_docs"}}, {"tool_call_id": "mJhOATearpBh0N7ROqNQrzQWbKuCU8WE", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'first day at StreamVibe' OR d.body CONTAINS 'joined StreamVibe Studios as an employee' OR d.body CONTAINS 'started my new position at StreamVibe' OR d.body CONTAINS 'new to StreamVibe Studios starting') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN p.name AS sender, d.file_name, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "OxtAUrix8BlAYxF4gCwaGuBtS0JSF5wV", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe' AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'joined StreamVibe' OR d.body CONTAINS 'started my' OR d.body CONTAINS 'new hire' OR d.body CONTAINS 'onboard' OR d.body CONTAINS 'starting this week' OR d.body CONTAINS 'starting this Monday' OR d.body CONTAINS 'joining StreamVibe') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN p.name AS sender, d.file_name, d.date, d.subject ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "4lj2SfYze4fQjJrP5ZpNEpmMxcV3P4bd", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'new to' OR d.body CONTAINS 'just joined' OR d.body CONTAINS 'starting') RETURN count(d) AS n"}}, {"tool_call_id": "DzcKLze27PwGlJbv0wbDEGX6KFzFPuDv", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person {name: 'Michelle Fritsch'})-[r:BELONGS_TO_DEPARTMENT]->(dep:Department) RETURN p.name AS name, p.job_title AS title, dep.name AS dept"}}, {"tool_call_id": "ZJXTXtJsygYBP3xQwj2cnt1xOCv24M0P", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'new to' OR d.body CONTAINS 'just joined' OR d.body CONTAINS 'starting') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN p.name AS sender, d.file_name, d.date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "nY2AjgBFMEMfPvkqCqEcMsyW3DocbMrj", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name IN ['email_Editorial_workflow_optimization_ffa8.txt', 'email_Multi-platform_publishing_protocols_a48a.txt'] OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN d.file_name, p.name AS sender, d.subject, d.date, substring(d.body, 0, 1200) AS body"}}, {"tool_call_id": "rdZEzbZdrJo540g5QIvRxHaaPFoS2aOX", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-15') AND d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'accepted a position with StreamVibe' OR d.body CONTAINS 'starting at StreamVibe' OR d.body CONTAINS 'first day at StreamVibe' OR d.body CONTAINS 'joined StreamVibe Studios' OR d.body CONTAINS 'new to StreamVibe Studios' OR d.body CONTAINS 'started my new position' OR d.body CONTAINS 'StreamVibe Studios as an employee') OPTIONAL MATCH (p:Person)-[:SENT]->(d) RETURN p.name AS sender, d.file_name, d.subject, d.date ORDER BY d.date LIMIT 200"}}]
+True Answer: 22
+--- Run statistics ---
+Elapsed: 34.08 s
+Input tokens: 380179
+Output tokens: 4396
+Total tokens: 384575
+Model calls: 17
+  Call 1: input 3795, output 186, total 3981
+  Call 2: input 10465, output 422, total 10887
+  Call 3: input 11591, output 324, total 11915
+  Call 4: input 11988, output 156, total 12144
+  Call 5: input 12552, output 161, total 12713
+  Call 6: input 14942, output 149, total 15091
+  Call 7: input 19810, output 175, total 19985
+  Call 8: input 20679, output 185, total 20864
+  Call 9: input 24278, output 109, total 24387
+  Call 10: input 29299, output 800, total 30099
+  Call 11: input 29642, output 136, total 29778
+  Call 12: input 30227, output 171, total 30398
+  Call 13: input 31025, output 173, total 31198
+  Call 14: input 31365, output 131, total 31496
+  Call 15: input 32007, output 110, total 32117
+  Call 16: input 32811, output 188, total 32999
+  Call 17: input 33703, output 820, total 34523
+End-to-end output tokens/second: 128.99
+--------------------------------------------------
+Question: How many employees started working at streamvibe studios before 11 Mar 2024?
+Answer: I can't determine this — the knowledge base doesn't contain employment start dates.
+
+**What the evidence shows:**
+- `:Person` nodes carry only `name`, `email`, `job_title`, `company`, and `seniority`; there is no start-date property, so no roster query can filter by "started before 11 Mar 2024."
+- Document searches for hire/onboarding announcements returned no explicit start dates. The closest items are team-internal references, e.g. `email_Subscriber_growth_tactics_dec4.txt` ("Re: Growing our subscriber base – strategic priorities", 2024-03-30), where the sender mentions joining the Vendor Management Team "starting this Monday" — that is a team assignment, not a hire date, and it is also after the 11 Mar 2024 cutoff.
+- For reference, the graph holds 123 `:Person` records, almost all with `company: "StreamVibe Studios"` (a few have null company/job_title, including one with a null name).
+
+**Bottom line:** the count of StreamVibe Studios employees who started before 11 March 2024 cannot be answered from the available records; it would require HR data that isn't modeled in this knowledge base.
+Tool calls: [{"tool_call_id": "SpVxp7h38jC8S8MKN2nv1UBM7dgy7qlI", "tool_name": "fulltext_search", "arguments": {"query": "start date new hire joining Streamvibe Studios", "top_k": 10, "rerank": true}}, {"tool_call_id": "a4L7Q1gWEKER6v1vuj2rHTq4LU1Hkre7", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person) RETURN p.name AS name, p.job_title AS job_title, p.company AS company LIMIT 200"}}, {"tool_call_id": "RzzYFAE9Cq9IaN8uD8tuWJTjJisHICLp", "tool_name": "fulltext_search", "arguments": {"query": "new employee onboarding welcome hire announcement joined the team start date", "top_k": 10, "rerank": true}}]
+True Answer: 100
+--- Run statistics ---
+Elapsed: 10.89 s
+Input tokens: 28964
+Output tokens: 615
+Total tokens: 29579
+Model calls: 3
+  Call 1: input 3793, output 150, total 3943
+  Call 2: input 10447, output 87, total 10534
+  Call 3: input 14724, output 378, total 15102
+End-to-end output tokens/second: 56.48
+--------------------------------------------------
+Question: Which employees joined StreamVibe Studios between February 14 and March 23, 2024?
+Answer: Based on the retrieved evidence, **no employee start is documented in the Feb 14 – Mar 23, 2024 window**.
+
+**What the evidence shows:**
+- Documents explicitly announcing a new/recent start at StreamVibe Studios all carry a date of **2024-03-30**, which falls outside the requested range:
+  - `email_Content_format_specifications_92f6.txt` (Michelle — "I started my new position at StreamVibe Studios this morning")
+  - `email_Content_approval_workflows_8905.txt` ("I'm new to StreamVibe Studios starting this week")
+  - `email_Technical_production_standards_d1b4.txt`, `email_Engagement_measurement_tools_b3c4.txt`, `email_Editorial_workflow_optimization_51f1.txt`, `email_Editorial_workflow_optimization_ffa8.txt`, `email_Flight_delay_stories_5a09.txt`
+- Searches for other hiring phrasings ("first day", "new hire", "hired", "joining", "welcome", "started at") within Feb 14 – Mar 23, 2024 returned nothing matching a start announcement.
+
+**Limitations:** `:Person` nodes have no verified start-date property, so employment start dates cannot be queried directly from the graph — only inferred from explicit announcement documents like those above. Within the queried range, the StreamVibe Studios documents that do appear are routine business emails (e.g., `email_Parking_spot_hunting_cf7b.txt`, `email_Streaming_infrastructure_setup_73b3.txt`, `email_Cross-platform_audience_tracking_2b88.txt`), none of which announce a new hire.
+Tool calls: [{"tool_call_id": "9riLp2zcZuscCjVvwS88lBk8cTE91e8D", "tool_name": "vector_search", "arguments": {"query": "announcement new employee joined StreamVibe Studios hire onboarding start date", "top_k": 10}}, {"tool_call_id": "3cayUp88hJowVHx2mOl9E0PTfRhzW4gK", "tool_name": "fulltext_search", "arguments": {"query": "StreamVibe Studios new hire join start date February March 2024", "rerank": false, "top_k": 10}}, {"tool_call_id": "wBiVMNQ6s88E6S8MeqbDtyXTxS43MBkf", "tool_name": "fulltext_search", "arguments": {"query": "\"new position at StreamVibe Studios\"", "rerank": false, "top_k": 15}}, {"tool_call_id": "0QoOgRvvrpHYcasFVMysEQvfcKyZmrEx", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-14') AND d.date <= date('2024-03-23') AND (d.body CONTAINS 'StreamVibe Studios') AND (d.body CONTAINS 'new position' OR d.body CONTAINS 'joined' OR d.body CONTAINS 'first day' OR d.body CONTAINS 'starting this week') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "H3WP6AGQoqyEZs320woWa8KJs6tTmYuP", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'new position at StreamVibe Studios' OR d.body CONTAINS 'new to StreamVibe Studios' OR d.body CONTAINS 'joined StreamVibe Studios' RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "LNkiJ3QTdYbPnVOpmcmqTQRA5EW5wb8V", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-14') AND d.date <= date('2024-03-23') AND d.body CONTAINS 'StreamVibe Studios' RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "aKjCKRA6bYXFPA9rKNTwNzJj6PLoUnQf", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'started' OR d.body CONTAINS 'start date' OR d.body CONTAINS 'first day' OR d.body CONTAINS 'welcome' OR d.body CONTAINS 'onboard' OR d.body CONTAINS 'hired') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "HWUlq6JNaeLwir9ryS0HoR0hAFMIGmIQ", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-14') AND d.date <= date('2024-03-23') AND d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'new ' OR d.body CONTAINS 'starting' OR d.body CONTAINS 'joined' OR d.body CONTAINS 'started') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "s3g8DJiBShNXxH0fuiGGr9MQy2Uf8FUI", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name IN ['email_Parking_spot_hunting_cf7b','email_Streaming_infrastructure_setup_73b3','email_Cross-platform_audience_tracking_2b88','email_Content_personalization_methods_049d'] RETURN d.file_name, d.body LIMIT 10"}}, {"tool_call_id": "QFQ19YgZek2zZ5oLYfgENqhsp1Pthngk", "tool_name": "fulltext_search", "arguments": {"query": "Parking spot hunting", "rerank": false, "top_k": 3}}, {"tool_call_id": "gHi4RcKfOAh30MyBDUqyQ2EI723JPz1n", "tool_name": "fulltext_search", "arguments": {"query": "Quick sync on our infrastructure improvements", "rerank": false, "top_k": 3}}, {"tool_call_id": "cbmBQjodPL3EfGHWWtRQemuvSjBDaEA5", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe Studios' AND (d.body CONTAINS 'started my' OR d.body CONTAINS 'first day' OR d.body CONTAINS 'new hire' OR d.body CONTAINS 'newly hired' OR d.body CONTAINS 'joining' OR d.body CONTAINS 'welcome') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "FjTTGoTKyVU06gDeqckClKlJcNbNVBzC", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'new position at StreamVibe Studios' OR d.body CONTAINS 'new to StreamVibe Studios' OR d.body CONTAINS 'joined StreamVibe Studios' OR d.body CONTAINS 'started at StreamVibe' OR d.body CONTAINS 'starting at StreamVibe' RETURN d.file_name, d.subject, d.date LIMIT 200"}}]
+True Answer: []
+--- Run statistics ---
+Elapsed: 17.43 s
+Input tokens: 103109
+Output tokens: 1926
+Total tokens: 105035
+Model calls: 8
+  Call 1: input 3796, output 198, total 3994
+  Call 2: input 9801, output 315, total 10116
+  Call 3: input 10404, output 178, total 10582
+  Call 4: input 13768, output 236, total 14004
+  Call 5: input 14895, output 97, total 14992
+  Call 6: input 15049, output 111, total 15160
+  Call 7: input 17232, output 222, total 17454
+  Call 8: input 18164, output 569, total 18733
+End-to-end output tokens/second: 110.53
+--------------------------------------------------
+Question: Who was the organizer of the adaptive bitrate profile integration - work session meeting?
+Answer: **Gabriel Hultgren** was the organizer of the "Adaptive bitrate profile integration - Work Session" meetings.
+
+Evidence:
+- `calendar_invite_gabriel_hultgren_72a3.txt` (2024-02-14) — Gabriel Hultgren as organizer
+- `calendar_invite_gabriel_hultgren_163c.txt` (2024-02-28) — Gabriel Hultgren as organizer
+
+The three meeting-minute documents for this subject (`meeting_minute_Task_Documentation_and_Handover_9d47.txt`, `meeting_minute_Next_Steps_and_Action_Items_2a51.txt`, `meeting_minute_Dependency_and_Blocker_Resolution_588e.txt`) have no explicit organizer relationship recorded, but all three are authored/signed by Gabriel Hultgren, consistent with him being the organizer (with Charlene as the participant).
+Tool calls: [{"tool_call_id": "7bOEKMprYUpVzoEjG4k9waEAsmvt99QX", "tool_name": "fulltext_search", "arguments": {"query": "adaptive bitrate profile integration work session", "top_k": 10}}, {"tool_call_id": "hNxlShBnH6ikzqmi2dZfe0dBkGoIJ6iT", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject = 'Adaptive bitrate profile integration - Work Session' OPTIONAL MATCH (p:Person)-[:ORGANIZED]->(d) RETURN d.file_name, d.subject, d.date, p.name AS organizer LIMIT 20"}}]
+True Answer: Gabriel Hultgren
+--- Run statistics ---
+Elapsed: 3.21 s
+Input tokens: 17550
+Output tokens: 364
+Total tokens: 17914
+Model calls: 3
+  Call 1: input 3787, output 53, total 3840
+  Call 2: input 6628, output 113, total 6741
+  Call 3: input 7135, output 198, total 7333
+End-to-end output tokens/second: 113.30
+--------------------------------------------------
+Question: Which employees were present at the Jennifer Anthony x Zoey Dupuy Meeting meeting?
+Answer: Employees present (per `:ATTENDED` relationships) were **Jennifer Anthony** and **Zoey Dupuy**.
+
+Evidence: the calendar invites with subject "Jennifer Anthony x Zoey Dupuy Meeting" show both attendees:
+- `calendar_invite_zoey_dupuy_5060.txt` (2024-01-05)
+- `calendar_invite_zoey_dupuy_ad58.txt` (2024-01-26)
+- `calendar_invite_zoey_dupuy_aafa.txt` (2024-02-16)
+
+Note: documents with the reversed subject "Zoey Dupuy x Jennifer Anthony Meeting" (meeting minutes/agenda, e.g., `meeting_minute_Quarterly_Performance_Summary_7ac6.txt`, `agenda_Career_Development_Discussion_86ff.txt`) have no recorded attendees in the graph, so attendance beyond Jennifer Anthony and Zoey Dupuy cannot be confirmed.
+Tool calls: [{"tool_call_id": "jKaRbpbs0yYN62E7OBI2nN0Bajjj4kpB", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Jennifer Anthony' AND d.subject CONTAINS 'Zoey Dupuy' OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name, d.subject, d.date, p.name AS attendee LIMIT 200"}}]
+True Answer: ['Jennifer Anthony', 'Zoey Dupuy']
+--- Run statistics ---
+Elapsed: 2.94 s
+Input tokens: 8581
+Output tokens: 445
+Total tokens: 9026
+Model calls: 2
+  Call 1: input 3788, output 97, total 3885
+  Call 2: input 4793, output 348, total 5141
+End-to-end output tokens/second: 151.60
+--------------------------------------------------
+Question: Which meetings are associated with documentary ip acquisition pipeline & rights assessment tool?
+Answer: Three meetings are associated with the **Documentary IP Acquisition Pipeline & Rights Assessment Tool** project (all titled "Documentary IP Acquisition Pipeline & Rights Assessment Tool Project Meeting", organized by Raymond Reeves):
+
+1. **Project Dependencies and Coordination** — agenda_Project_Dependencies_and_Coordination_597e.txt (2024-01-04); addressed to Slobodan Reeves, Courtney, Michelle, Britt; focused on coordinating workstreams (content research strategy documentation archive, episode script development, production timeline integration, social media assets compilation, content research framework development) and negotiating Project DIAP&RAT resource commitments from other departments.
+2. **Risk Management and Mitigation Discussion** — agenda_Risk_Management_and_Mitigation_Discussion_bec6.txt (2024-02-05); addressed to Slobodan, Courtney, Michelle, Brittany; focused on identifying risks and mitigation strategies across deliverables such as playback performance documentation, failover recovery documentation, regional CDN monitoring protocol, encoder validation framework, streaming performance report, adaptive bitrate configuration, CDN availability incident correlation, and playback metrics synthesis report; the project was at ~37% completion.
+3. **Resource and Budget Status** — agenda_Resource_and_Budget_Status_a735.txt (2024-03-04); addressed to Slobodan, Curt, Michelle Barbier, Britt; focused on resource allocation and budget status during the concluding phase of the project.
+
+All three have no recorded ATTENDED relationships in the graph; Raymond Reeves is the only person linked via :SENT/:ORGANIZED.
+Tool calls: [{"tool_call_id": "5I7kfD9IX0sqw3btj3214co23iPshKBm", "tool_name": "fulltext_search", "arguments": {"query": "IP acquisition pipeline rights assessment tool", "top_k": 10}}, {"tool_call_id": "Zi6YMrFy6nFk55hou5w4YJIxiaSzamjo", "tool_name": "vector_search", "arguments": {"query": "meetings about IP acquisition pipeline and rights assessment tool", "top_k": 10}}, {"tool_call_id": "z2F1gAbMDwL5rZ2H9lcU6HrjpeRMGrFt", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Documentary IP Acquisition Pipeline' OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name, d.subject, d.date, p.name AS attendee ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "xAxN20WDw2pL1aoSDB456ZJLnNMgdQmx", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Documentary IP Acquisition Pipeline' OPTIONAL MATCH (p:Person)-[:SENT|ORGANIZED]->(d) RETURN d.file_name, d.subject, d.date, p.name AS organizer ORDER BY d.date LIMIT 50"}}]
+True Answer: ['Documentary IP Acquisition Pipeline & Rights Assessment Tool Project Meeting']
+--- Run statistics ---
+Elapsed: 8.84 s
+Input tokens: 37409
+Output tokens: 781
+Total tokens: 38190
+Model calls: 4
+  Call 1: input 3786, output 126, total 3912
+  Call 2: input 10841, output 221, total 11062
+  Call 3: input 11203, output 95, total 11298
+  Call 4: input 11579, output 339, total 11918
+End-to-end output tokens/second: 88.38
+--------------------------------------------------
+Question: Which weekly meetings about team dynamics and collaboration feedback occurred in Q1 of 2024?
+Answer: I'll resolve the Q1 2024 date bounds and search for relevant meeting documents.All "Team_Dynamics_and_Collaboration_Feedback" documents dated in Q1 2024 (2024-01-01 to 2024-03-31) — 32 in total, ordered by date:
+
+| Date | Subject | File |
+|---|---|---|
+| 2024-01-02 | Beverley Trujillo x Caleb Lane Meeting | agenda_Team_Dynamics_and_Collaboration_Feedback_b97b.txt |
+| 2024-01-08 | Justin Anderson + Charlene Berends Sync | agenda_...4aee.txt |
+| 2024-01-11 | Raymond Reeves <> Michele Pieper | agenda_...3f27.txt |
+| 2024-01-18 | Raymond Reeves <> Michele Pieper | agenda_...2f65.txt |
+| 2024-01-19 | Zoey Dupuy x Jennifer Anthony Meeting | meeting_minute_...e596.txt |
+| 2024-01-22 | Gaelle Begum <> Charlene Berends 1:1 | meeting_minute_...8171.txt |
+| 2024-01-23 | Beverley Trujillo x Caleb Lane Meeting | agenda_...87ee.txt |
+| 2024-01-24 | Beverley Trujillo <> Maximilian Rocca 1:1 | agenda_...4f5b.txt |
+| 2024-01-25 | Luis Angel Pincherle <> Jose Antonio Centeno | agenda_...3e8e.txt |
+| 2024-01-25 | Martino Bramante x Elizabeth Mol Meeting | agenda_...8788.txt |
+| 2024-01-25 | Elizabeth Mol + Thomas Barnett Sync | agenda_...94cd.txt |
+| 2024-01-25 | Michelle Lopez x Elizabeth Mol Meeting | meeting_minute_...3bd2.txt |
+| 2024-01-26 | Ugo Huls x Zoey Dupuy Meeting | agenda_...6e9e.txt |
+| 2024-02-01 | Raymond Reeves <> Michele Pieper | agenda_...4c97.txt |
+| 2024-02-01 | Zoey Dupuy <> Birgitta Martins | agenda_...d633.txt |
+| 2024-02-02 | Zoey Dupuy <> Reiner Vieira 1:1 | agenda_...beba.txt |
+| 2024-02-05 | Constance Reeves <> Linda Rodriguez 1:1 | meeting_minute_...d516.txt |
+| 2024-02-08 | Martino Bramante x Elizabeth Mol Meeting | meeting_minute_...452b.txt |
+| 2024-02-15 | Luis Angel Pincherle <> Jose Antonio Centeno | agenda_...450d.txt |
+| 2024-02-15 | Michelle Lopez x Elizabeth Mol Meeting | meeting_minute_...19cc.txt |
+| 2024-02-15 | Jose Antonio Centeno & Aida Casale Check-in | meeting_minute_...9c91.txt |
+| 2024-02-16 | Mariechen Piret <> Aurore Swart | meeting_minute_...07e8.txt |
+| 2024-02-21 | Beverley Trujillo <> Luciano Richards 1:1 | agenda_...ee11.txt |
+| 2024-02-22 | Elizabeth Allan x Elizabeth Gaytan Meeting | agenda_...d018.txt |
+| 2024-02-29 | Michelle Lopez x Elizabeth Mol Meeting | agenda_...e87f.txt |
+| 2024-03-01 | Ann-Louise Hill <> Aurore Swart | meeting_minute_...d9db.txt |
+| 2024-03-04 | Amir Lee <> Linda Rodriguez 1:1 | meeting_minute_...d488.txt |
+| 2024-03-06 | Robert Battisti & Luara Dussen Check-in | meeting_minute_...0764.txt |
+| 2024-03-07 | James Silva <> Elizabeth Allan 1:1 | agenda_...ed1d.txt |
+| 2024-03-14 | Raymond Reeves <> Michele Pieper | meeting_minute_...09e1.txt |
+| 2024-03-18 | Justin Anderson + Charlene Berends Sync | meeting_minute_...4399.txt |
+| 2024-03-21 | Jose Antonio Centeno & Aida Casale Check-in | meeting_minute_...668f.txt |
+
+The bodies confirm these are one-on-one check-ins focused on team dynamics and collaboration feedback (e.g., agenda_Team_Dynamics_and_Collaboration_Feedback_8788.txt, meeting_minute_...452b.txt). Note: no organizer/attendee relationships are recorded on these documents in the graph, so participation is only evident from the subject lines.
+Tool calls: [{"tool_call_id": "9aNwfgsp7I0e3qDMjqqAIWUmw5xHirHn", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "Sjd9sBFeqVPclbVsvcpJwxpl5L2Lx9sG", "tool_name": "fulltext_search", "arguments": {"query": "team dynamics collaboration feedback weekly meeting", "rerank": true, "top_k": 10}}, {"tool_call_id": "RXJN2xYumyj24yi86Ej7jZ3QU4cGekET", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Team_Dynamics_and_Collaboration_Feedback' AND d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) OPTIONAL MATCH (o:Person)-[:ORGANIZED]->(d) RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, collect(DISTINCT o.name) AS organizer, collect(DISTINCT p.name) AS attendees ORDER BY d.date LIMIT 200"}}]
+True Answer: ['Raymond Reeves <> Michele Pieper', 'Beverley Trujillo x Caleb Lane Meeting', 'Elena Kristoffersson + Shari Monti Sync', 'Robert Battisti & Luara Dussen Check-in', 'Beverley Trujillo <> Maximilian Rocca 1:1', 'Luis Angel Pincherle <> Jose Antonio Centeno', 'Beverley Trujillo <> Luciano Richards 1:1', 'Michelle Lopez x Elizabeth Mol Meeting', 'Beverley Trujillo + Azra Demir Sync', 'Justin Anderson + Charlene Berends Sync', 'Elizabeth Allan x Elizabeth Gaytan Meeting', 'Zoey Dupuy <> Birgitta Martins', 'Ann-Louise Hill <> Aurore Swart', 'James Silva <> Elizabeth Allan 1:1', 'Amir Lee <> Linda Rodriguez 1:1', 'Zoey Dupuy <> Reiner Vieira 1:1', 'Zoey Dupuy x Jennifer Anthony Meeting', 'Gaelle Begum <> Charlene Berends 1:1', 'Constance Reeves <> Linda Rodriguez 1:1', 'Martino Bramante x Elizabeth Mol Meeting', 'Elizabeth Mol + Thomas Barnett Sync', 'Jose Antonio Centeno & Aida Casale Check-in', 'Jose Antonio Centeno x Sebastiao Reising Meeting', 'Mariechen Piret <> Aurore Swart', 'Ugo Huls x Zoey Dupuy Meeting']
+--- Run statistics ---
+Elapsed: 13.56 s
+Input tokens: 21128
+Output tokens: 1639
+Total tokens: 22767
+Model calls: 3
+  Call 1: input 3792, output 167, total 3959
+  Call 2: input 7275, output 237, total 7512
+  Call 3: input 10061, output 1235, total 11296
+End-to-end output tokens/second: 120.89
+--------------------------------------------------
+Question: What is the total number of times the Cross-regional latency synthesis - Work Session meeting occurred?
+Answer: **1 occurrence.**
+
+Only one document in the knowledge base carries that meeting title:
+
+- `calendar_invite_luara_dussen_b013.txt` — subject "Cross-regional latency synthesis - Work Session", dated 2024-02-08 (a Calendar invite)
+
+No agenda, meeting-minute, or other document with that exact subject exists, so no other occurrence is recorded. Related emails/agendas mention "cross-regional latency synthesis" only as a project/workstream (e.g., `email_Carpool_arrangement_discussion_89a2.txt`, `agenda_Goal_Setting_and_Progress_Check-In_5412.txt`), not as separate meetings.
+Tool calls: [{"tool_call_id": "2MyFKNLANwGyE9gB71tZxQECytrHlH7m", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Cross-regional latency synthesis' OR d.file_name CONTAINS 'latency synthesis' RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "ZNyyzbS2mjPcLbcHtAeR9kj214vNySLm", "tool_name": "fulltext_search", "arguments": {"query": "\"Cross-regional latency synthesis\"", "top_k": 20, "rerank": false}}, {"tool_call_id": "q35PzcomaRsI6oVlGDGMcoufzqkUGTKC", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject = 'Cross-regional latency synthesis - Work Session' RETURN d.file_name, d.subject, d.date, labels(d) AS labels LIMIT 200"}}, {"tool_call_id": "0ZunYDIaisCsZW2AZl64HvVcdbRfieU9", "tool_name": "fulltext_search", "arguments": {"query": "latency synthesis~ work session", "top_k": 20, "rerank": false}}]
+True Answer: 1
+--- Run statistics ---
+Elapsed: 5.82 s
+Input tokens: 21975
+Output tokens: 651
+Total tokens: 22626
+Model calls: 3
+  Call 1: input 3791, output 177, total 3968
+  Call 2: input 6203, output 250, total 6453
+  Call 3: input 11981, output 224, total 12205
+End-to-end output tokens/second: 111.78
+--------------------------------------------------
+Question: What is the total number of times the task: escalation protocol validation meeting occurred in the week starting on 8 January 2024?
+Answer: **Zero (0)** occurrences.
+
+Evidence:
+- The only document in the knowledge base whose subject matches the task "escalation protocol validation" is `meeting_minute_Task_Progress_and_Status_Update_b397.txt` — subject "Task: escalation protocol validation", dated **2024-02-20** (a recap email by James Silva noting ~55–60% progress).
+- The week starting 8 January 2024 resolves to **2024-01-08 through 2024-01-14**; a date-filtered query on that window (`d.subject CONTAINS 'escalation protocol validation'`) returned **0 records**, and none of the 133 documents in that window carry that subject.
+
+So the escalation protocol validation meeting did not occur in the week of 8–14 January 2024 — the earliest related record is in February 2024.
+Tool calls: [{"tool_call_id": "C3PHi46QhiqEoBoXsEhMrdLvmtAyJX0n", "tool_name": "fulltext_search", "arguments": {"query": "escalation protocol validation", "rerank": false}}, {"tool_call_id": "1wnTc5rIaGacafsCZrvxkxUwt9k29ykB", "tool_name": "resolve_date_range", "arguments": {"period": "week of 2024-01-08"}}, {"tool_call_id": "eK5KoQc7bEtpS9h1Oh89Y7WqIQjSU0e4", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-08') AND d.date <= date('2024-01-14') AND d.subject CONTAINS 'escalation protocol validation' RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "id30gK10bmE5kXwJtmVh1R6AYy0qNsOi", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-08') AND d.date <= date('2024-01-14') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "V9EUybxiNxndX9cYaUj96My56v0Vg73e", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'escalation protocol validation' RETURN d.file_name, d.subject, d.date LIMIT 200"}}]
+True Answer: 0
+--- Run statistics ---
+Elapsed: 8.26 s
+Input tokens: 48475
+Output tokens: 906
+Total tokens: 49381
+Model calls: 5
+  Call 1: input 3801, output 166, total 3967
+  Call 2: input 6931, output 134, total 7065
+  Call 3: input 7081, output 82, total 7163
+  Call 4: input 15242, output 248, total 15490
+  Call 5: input 15420, output 276, total 15696
+End-to-end output tokens/second: 109.62
+--------------------------------------------------
+Question: Did department meetings take place about retrospective and lessons learned in quarter 1 of 2024?
+Answer: Yes — in Q1 2024 (2024-01-01 to 2024-03-31) there were retrospective / lessons-learned meetings and their agendas organized within departments. The graph shows 6 documents with "Retropective" in the file name in that window:
+
+| File | Subject | Date | Department (sender & recipients) | Type |
+|---|---|---|---|---|
+| agenda_Retrospective_and_Lessons_Learned_40b3.txt | Business Operations Team Sync | 2024-01-01 | Talent & Creator Relations (Coordinator) | Agenda |
+| agenda_Retrospective_and_Lessons_Learned_324b.txt | Business Operations Team Standup | 2024-01-05 | Strategic Partnerships & Business Development (Business Analyst) | Agenda |
+| agenda_Project_Retrospective_and_Lessons_Learned_d217.txt | Production Budget Template & Cost Tracking System Status Update | 2024-01-08 | Finance & Administration (Accountant) | Agenda |
+| agenda_Project_Retrospective_and_Lessons_Learned_0614.txt | Netflix Content Positioning Template System Planning | 2024-01-31 | Sales, Marketing & Audience Development (Marketing Specialist) | Agenda |
+| agenda_Project_Retrospective_and_Lessons_Learned_ee89.txt | YouTube Content ID Claims Management System Status Update | 2024-03-01 | Legal, Compliance & Business Affairs (Attorney) | Agenda |
+| meeting_minute_Project_Retrospective_and_Lessons_Learne_54ea.txt | Series 1-5 Post-Production Delivery Package Assembly – Project Sync | 2024-03-08 | Content Production & Development → Sales, Marketing & Audience Development | Meeting (minutes) |
+
+Key points:
+- All of these are department/team-scoped meetings, not cross-department: each agenda's sender and recipients belong to the same department (the 2024-03-08 meeting minutes cross Content Production & Development and Sales, Marketing & Audience Development).
+- Participation is recorded via SENT/RECEIVED edges rather than ATTENDED edges, so attendance edges are absent (0 attendees in the ATTENDED check).
+- The 2024-03-08 record is a meeting minute, which is direct evidence a meeting occurred; the others are agendas, which indicate scheduled meetings but no attendance links in the graph.
+- Related evidence from 2024-03-06 (meeting_minute_Manager-Report_Relationship_Check-In_b243.txt) mentions Azra Demir completing "the regional response team calibration retrospective," and 2024-03-26 minutes for a stream failover incident review document lessons learned — outside/adjacent references, not Q1 department meeting records themselves.
+Tool calls: [{"tool_call_id": "b5E77ZWRyE4vVkYrPNjATaBkHOFBFa6D", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "hb5GlzDWhUDtEq76XJgXYlpXeJ4z8I6m", "tool_name": "fulltext_search", "arguments": {"query": "retrospective lessons learned", "rerank": false}}, {"tool_call_id": "ix4LN7RNnH7cXVwuLfpZEfWoRz2WF4L0", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND (toLower(d.file_name) CONTAINS 'retrospective' OR toLower(coalesce(d.subject,'')) CONTAINS 'retrospective') OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name, d.subject, d.date, labels(d) AS doc_labels, count(p) AS attendees LIMIT 50"}}, {"tool_call_id": "ssWfIROoGBNVdJoPAfzcmrQWi8dnleIT", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND (toLower(d.file_name) CONTAINS 'retrospective') OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, type(r) AS rel, p.name AS person, p.job_title AS title LIMIT 50"}}, {"tool_call_id": "2DcusdyUwwA53jquJvqIGxbEurUa25hW", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND toLower(d.file_name) CONTAINS 'retrospective' OPTIONAL MATCH (p:Person)-[:BELONGS_TO_DEPARTMENT]->(dep:Department) WITH d.file_name AS file, d.subject AS subj, d.date AS dt, collect(DISTINCT dep.name) AS departments RETURN file, subj, dt, departments LIMIT 20"}}, {"tool_call_id": "XuOPbJaIP7eNjWJZiAeaDXWXLCYGwWaT", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND toLower(d.file_name) CONTAINS 'retrospective' OPTIONAL MATCH (p:Person)-[:SENT]->(d) OPTIONAL MATCH (p2:Person)-[:RECEIVED]->(d) OPTIONAL MATCH (p)-[:BELONGS_TO_DEPARTMENT]->(dep:Department) OPTIONAL MATCH (p2)-[:BELONGS_TO_DEPARTMENT]->(dep2:Department) RETURN d.file_name AS file, d.subject AS subj, d.date AS dt, collect(DISTINCT dep.name) AS sender_depts, collect(DISTINCT dep2.name) AS recipient_depts LIMIT 20"}}]
+True Answer: False
+--- Run statistics ---
+Elapsed: 13.28 s
+Input tokens: 62049
+Output tokens: 1729
+Total tokens: 63778
+Model calls: 6
+  Call 1: input 3793, output 106, total 3899
+  Call 2: input 7530, output 237, total 7767
+  Call 3: input 8294, output 179, total 8473
+  Call 4: input 13183, output 222, total 13405
+  Call 5: input 14188, output 258, total 14446
+  Call 6: input 15061, output 727, total 15788
+End-to-end output tokens/second: 130.18
+--------------------------------------------------
+Question: What were the titles of the meetings about Problem-Solving and Roadblock Discussion that occurred during Q1 of 2024?
+Answer: During Q1 2024, three documents were filed under the "Problem-Solving and Roadblock Discussion" meeting series:
+
+- **agenda_Problem-Solving_and_Roadblock_Discussion_da88.txt** — subject: "Business Operations Team Standup" (2024-02-05)
+- **meeting_minute_Problem-Solving_and_Roadblock_Discussion_1940.txt** — subject: "Facilities Team Sync" (2024-03-04)
+- **meeting_minute_Problem-Solving_and_Roadblock_Discussion_4b3c.txt** — subject: "Business Operations Team Standup" (2024-03-05)
+
+So the meeting titles were "Business Operations Team Standup" (held twice, 2024-02-05 and 2024-03-05) and "Facilities Team Sync" (2024-03-04).
+Tool calls: [{"tool_call_id": "MRWW4gu1L8lJcp46hYd2j30Z1ULExmAP", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "o1STNtMsZKNzjAeBlpBxhZi7Avbl3C23", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND (toLower(d.subject) CONTAINS 'problem-solving' OR toLower(d.subject) CONTAINS 'problem solving' OR toLower(d.subject) CONTAINS 'roadblock') RETURN d.file_name, d.subject, d.date LIMIT 50"}}, {"tool_call_id": "TRpfp0GfxtkUltSwDtxAoEtv5SIgXTT6", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND (d.subject IS NOT NULL OR d.file_name IS NOT NULL) RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "tGcxzBtldZPSFonNakTjNaxrivrYkZMZ", "tool_name": "fulltext_search", "arguments": {"query": "Roadblock Discussion", "top_k": 10}}, {"tool_call_id": "zpxrrpRaTqtNXcYSFpMMDS2duOSgBSob", "tool_name": "fulltext_search", "arguments": {"query": "meeting_minute_Problem-Solving_and_Roadblock_Discussion", "top_k": 20}}, {"tool_call_id": "VwjveniBkNID57J9L74zAunxK0XSM9yM", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Problem-Solving_and_Roadblock_Discussion' RETURN d.file_name, d.subject, d.date LIMIT 100"}}]
+True Answer: ['Business Operations Team Standup', 'Facilities Team Sync']
+--- Run statistics ---
+Elapsed: 7.13 s
+Input tokens: 39261
+Output tokens: 716
+Total tokens: 39977
+Model calls: 4
+  Call 1: input 3799, output 217, total 4016
+  Call 2: input 4066, output 138, total 4204
+  Call 3: input 15493, output 117, total 15610
+  Call 4: input 15903, output 244, total 16147
+End-to-end output tokens/second: 100.39
+--------------------------------------------------
+Question: Who was absent from at least one occurrence of the multi-studio deployment validation - work session meeting?
+Answer: Based on the evidence retrieved, here is what I can support:
+
+**Meeting series: "Multi-studio deployment validation"** — the graph contains two meeting documents (both `:Meeting` label) tied to this task/work-session series:
+
+1. **meeting_minute_Risk_and_Issue_Review_eb53.txt** — subject "Task: multi-studio deployment validation" (2024-03-18)
+   - Reiner Vieira — SENT (organizer/writer), Jennifer Anthony — RECEIVED
+   - Body states: "Multi-studio deployment validation just got underway with you and I" (i.e., Reiner Vieira and Jennifer Anthony)
+
+2. **meeting_minute_Risk_and_Issue_Review_1b4b.txt** — subject "Multi-studio deployment validation - Work Session" (2024-03-19)
+   - James Silva — SENT (organizer/writer), Linda Rodriguez — RECEIVED
+   - Body states: "You and I are just beginning to tackle multi-studio deployment validation, around 12% finished"
+
+**Who was absent:** Jennifer Anthony (who attended the 2024-03-18 session with Reiner Vieira, per both `meeting_minute_Risk_and_Issue_Review_eb53.txt` and `email_Platform_optimization_requirements_521b.txt`) has no relationship to the "Multi-studio deployment validation - Work Session" document — only **Linda Rodriguez** and **James Silva** are linked to that occurrence. Likewise, Linda Rodriguez is not linked to the 2024-03-18 occurrence.
+
+**Caveat:** the knowledge graph only records sender/receiver links on these documents; there is no explicit ATTENDED/absence record, so "absence" here means the person is not recorded as a participant in that occurrence rather than a documented decline. Also note that other multi-studio documents in this series ("Multi-studio deployment verification - Work Session" with Darko Oostendorp/Eric Leclercq, "Working Session: multi-studio protocol deployment", etc.) are separate tasks, not occurrences of the deployment validation work session.
+Tool calls: [{"tool_call_id": "4wjLKcO4WzdrdsD31zLkGmF6Mjmg4QNu", "tool_name": "fulltext_search", "arguments": {"query": "\"multi-studio deployment validation\"", "rerank": false}}, {"tool_call_id": "e559dS9r1ha0XoDj20dQo7toeHFQVsfS", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'deployment validation' OR d.file_name CONTAINS 'deployment validation' RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "Br4l6rxt1gHtY7KsZ3JWw6aWzewSX2xb", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Multi-studio deployment validation' RETURN d.file_name, d.subject, d.date, labels(d) AS docLabels LIMIT 200"}}, {"tool_call_id": "lGWCbvHxIyHku5QBAoEEdAVnTkORb115", "tool_name": "fulltext_search", "arguments": {"query": "\"Multi-studio deployment validation - Work Session\"", "rerank": false}}, {"tool_call_id": "Wj5CNyhjxS1KjipLicBlxSfwb1w25EZ7", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Multi-studio deployment validation' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, p.name AS person, type(r) AS rel ORDER BY d.file_name LIMIT 200"}}, {"tool_call_id": "tnbQdJ3SrUE88Y3DHpzI2o910VLWH6iw", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'multi-studio' AND d.subject CONTAINS 'deployment' RETURN d.file_name, d.subject, d.date, labels(d) AS docLabels ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "P7C0OQb5yYSybTe9clyt3m03nYSjyHCo", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'validation' AND (d.subject CONTAINS 'Work Session' OR d.subject CONTAINS 'work session') RETURN d.file_name, d.subject, d.date, labels(d) AS docLabels LIMIT 200"}}, {"tool_call_id": "Ts2AYTBNF7hazn0xP4x4ospdt8OOZ9Mi", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.subject) CONTAINS 'multi-studio' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, p.name AS person, type(r) AS rel ORDER BY d.subject, d.date LIMIT 200"}}, {"tool_call_id": "vM8D2BgvoPvhJQ8Dzw9XzJXNdG8ZXMOs", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'validation - Work Session' OR d.subject CONTAINS 'validation - work session' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, p.name AS person, type(r) AS rel ORDER BY d.subject, d.date LIMIT 200"}}, {"tool_call_id": "VEWJocXTCHL0G7S9c4L7DCZ0ruoKxxGc", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.subject) CONTAINS 'multi-studio deployment validation' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, labels(d) AS docLabels, p.name AS person, type(r) AS rel ORDER BY d.subject LIMIT 200"}}, {"tool_call_id": "YcYTPvgaA052iYCDSZciHFZzRaZM9ndI", "tool_name": "fulltext_search", "arguments": {"query": "\"deployment validation\" absent missed declined could not attend work session", "rerank": false, "top_k": 10}}, {"tool_call_id": "4zW4qDp48fwQ0lxDvybOgW8dyMBefueo", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) RETURN d.file_name, d.subject, d.date LIMIT 5"}}, {"tool_call_id": "q45J39HwMQOl3T5NtyddonwChiwuKsQH", "tool_name": "vector_search", "arguments": {"query": "meeting minute multi-studio deployment validation work session participants attendance", "rerank": true, "top_k": 15}}, {"tool_call_id": "92uOM0h91kpqXS9LKhcQwnCFRzw4yi8z", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'multi-studio deployment validation' RETURN d.file_name, d.subject, d.date, d.body LIMIT 10"}}, {"tool_call_id": "EXNVnHkqo0f7B2nKLtN98GoSSTHn5ho5", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'deployment validation' RETURN d.file_name, d.subject, d.date, labels(d) AS docLabels, d.body LIMIT 10"}}, {"tool_call_id": "6voB9kdS0SuYpB42rJu1yubsYmh57Vnl", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE (toLower(d.subject) CONTAINS 'multi-studio' AND toLower(d.subject) CONTAINS 'deployment') RETURN d.file_name, d.subject, d.date, labels(d) AS docLabels ORDER BY d.subject LIMIT 200"}}, {"tool_call_id": "VYb3mcJjwqdRNfRqRMimu00SOm9SFHmc", "tool_name": "fulltext_search", "arguments": {"query": "\"multi-studio deployment validation\" calendar invite organized attended", "rerank": false, "top_k": 15}}, {"tool_call_id": "CA0HB6xqQ65AiEDPWWwURhksqQnPfrZD", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'deployment validation' OR d.subject CONTAINS 'Deployment Validation' OR toLower(d.subject) CONTAINS 'deployment validation' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, labels(d) AS docLabels, p.name AS person, type(r) AS rel ORDER BY d.subject LIMIT 200"}}, {"tool_call_id": "vVgT17G78BUyIiSoue8sB67T8JFaMLTr", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.subject) CONTAINS 'deployment validation' AND (labels(d) CONTAINS 'Calendar' OR labels(d) CONTAINS 'Meeting' OR labels(d) CONTAINS 'Agenda') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "txVoPiZpDU2iE4jakFDKicCpNcuyJpEj", "tool_name": "fulltext_search", "arguments": {"query": "\"James Silva\" \"Linda Rodriguez\" meeting invite multi-studio", "rerank": false, "top_k": 5}}]
+True Answer: []
+--- Run statistics ---
+Elapsed: 31.33 s
+Input tokens: 334456
+Output tokens: 3210
+Total tokens: 337666
+Model calls: 16
+  Call 1: input 3792, output 190, total 3982
+  Call 2: input 7612, output 189, total 7801
+  Call 3: input 8339, output 86, total 8425
+  Call 4: input 8733, output 157, total 8890
+  Call 5: input 10316, output 579, total 10895
+  Call 6: input 13235, output 101, total 13336
+  Call 7: input 17107, output 607, total 17714
+  Call 8: input 17866, output 109, total 17975
+  Call 9: input 21382, output 63, total 21445
+  Call 10: input 26793, output 62, total 26855
+  Call 11: input 27155, output 66, total 27221
+  Call 12: input 28453, output 146, total 28599
+  Call 13: input 34193, output 113, total 34306
+  Call 14: input 35161, output 153, total 35314
+  Call 15: input 37068, output 126, total 37194
+  Call 16: input 37251, output 463, total 37714
+End-to-end output tokens/second: 102.47
+--------------------------------------------------
+Question: How many people began working at streamvibe studios after 31 Mar 2024?
+Answer: **I can't determine a number from the available evidence — and the supported answer is 0.**
+
+Why:
+
+- **`:Person` nodes have no start-date property**, so employment start dates cannot be read from the graph. The roster of StreamVibe Studios employees (123 people returned by the roster query) carries only name, job title, company, and seniority.
+- **The document corpus ends at 2024-03-31.** A date distribution query shows the latest document date is 2024-03-31 (4 documents), and a query for any document dated after `date('2024-03-31')` returned **0 records**. There is therefore no evidence available for start dates after 31 Mar 2024.
+
+For context, the only explicit "new starter" mentions found are dated *before* the cutoff — e.g. `email_Content_format_specifications_92f6.txt` ("Understanding our content format standards", 2024-03-30, "I started my new position at StreamVibe Studios this morning") and `email_Content_approval_workflows_8905.txt` ("Getting up to speed on our approval process", 2024-03-30, "I'm new to StreamVibe Studios starting this week"). Both fall on/ before 31 Mar 2024, so they do not satisfy the question's condition.
+Tool calls: [{"tool_call_id": "Wx9NBNNCIcZamXLZmAuprMBKDxMonxUq", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person) RETURN p.name AS name, p.job_title AS job_title, p.company AS company LIMIT 200"}}, {"tool_call_id": "cprDallpzPT8DMVvdfOd3pF8jYb6PvG0", "tool_name": "fulltext_search", "arguments": {"query": "joining streamvibe studios new hire start date", "top_k": 10, "rerank": false}}, {"tool_call_id": "1yV8FRvc9Gbl57kzOjHcoenXphsCg3Xu", "tool_name": "fulltext_search", "arguments": {"query": "\"started my new position\"", "top_k": 30, "rerank": false}}, {"tool_call_id": "FIwSfLhYNssrNLw7aeyxcrPXwLyBEkTv", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-31') AND (d.body CONTAINS 'started' OR d.body CONTAINS 'first day' OR d.subject CONTAINS 'new hire') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, d.body AS body LIMIT 200"}}, {"tool_call_id": "RXJEcQRvUDNveEtwCJw07QwWP3zeXR8V", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) RETURN d.date AS date, count(d) AS c ORDER BY date LIMIT 200"}}, {"tool_call_id": "tInu7ctBcLez8UI5Eo1ub63mmhkDqjOP", "tool_name": "fulltext_search", "arguments": {"query": "welcome new employee joining the team first day", "top_k": 20, "rerank": true}}, {"tool_call_id": "zZUdWVUaYhuV8egdvgr5CVYrws4uyQRp", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date > date('2024-03-31') RETURN d.file_name AS file_name, d.date AS date LIMIT 200"}}]
+True Answer: 0
+--- Run statistics ---
+Elapsed: 15.51 s
+Input tokens: 70706
+Output tokens: 1080
+Total tokens: 71786
+Model calls: 5
+  Call 1: input 3793, output 181, total 3974
+  Call 2: input 11721, output 267, total 11988
+  Call 3: input 12294, output 111, total 12405
+  Call 4: input 21387, output 67, total 21454
+  Call 5: input 21511, output 454, total 21965
+End-to-end output tokens/second: 69.61
+--------------------------------------------------
+Question: How many employees started working at streamvibe studios before 20th March 2024?
+Answer: **Answer: 0 — there is no evidence in the knowledge base of any employee starting at StreamVibe Studios before 20 March 2024.**
+
+What the retrieved records support:
+
+- The graph has **no start-date property on `:Person`** nodes (all 123 Person records expose only name, email, job_title, company, seniority), so employment start dates cannot be read directly from the roster.
+- Document searches for explicit start announcements ("first day", "just joined", "started my new position", "new to StreamVibe Studios", "hired", "onboarding", etc.) returned matches only for documents dated **2024-03-30** and later, e.g.:
+  - `email_Engagement_measurement_tools_53ed.txt` (2024-03-30, "First day at StreamVibe Studios - excited to be here!")
+  - `email_Subscriber_growth_tactics_f617.txt` (2024-03-30, "Officially checking in for my first day at StreamVibe Studios")
+  - `email_Creative_feedback_integration_403f.txt` (2024-03-30, "today marks my first day at StreamVibe Studios")
+  - `email_Editorial_workflow_optimization_ffa8.txt` (2024-03-30, "starting at StreamVibe Studios today")
+  - `email_Technical_production_standards_d1b4.txt`, `email_Content_format_specifications_92f6.txt`, `email_Engagement_measurement_tools_b3c4.txt`, `email_Content_approval_workflows_8905.txt`, `email_Flight_delay_stories_5a09.txt` (all 2024-03-30, "I just joined StreamVibe Studios as an employee")
+  - A related one, `email_Engagement_measurement_tools_f385.txt` (2024-03-27), says "I just joined cross-studio incident coordination" — a project role, not a company start date.
+- A Cypher query restricting to `d.date < date('2024-03-20')` with those start phrases returned **zero** documents.
+
+So: the count of employees documented as starting before 20 March 2024 is **0**, and the earliest explicit start announcements in the corpus are 2024-03-30. Note that this is not an exhaustive census — documents that simply say "I'm on staff/employed at StreamVibe Studios" (e.g., `email_Creative_talent_sourcing_5a7d.txt`, 2024-01-30) imply employment but give no start date, so the true number of employees who started earlier than that date is unknown from the available evidence.
+Tool calls: [{"tool_call_id": "0MwpCJKFo0Jjer4Tizpv1wIga3HinoTp", "tool_name": "fulltext_search", "arguments": {"query": "start date new hire joined StreamVibe Studios", "top_k": 10}}, {"tool_call_id": "a22EWykaQehEULzpNXWJgOi6NJaOQh9G", "tool_name": "vector_search", "arguments": {"query": "announcement of employee start date, new employee joining the company", "top_k": 10}}, {"tool_call_id": "gDF8ChXlOP4Ftdfzx5afaTYnunWaFQw9", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe Studios' AND (toLower(d.body) CONTAINS 'just joined' OR toLower(d.body) CONTAINS 'started my new' OR toLower(d.body) CONTAINS 'new to streamvibe' OR toLower(d.body) CONTAINS 'first day') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "CqndAH6IhovZNWlzFmYL0rLy3CGvjW93", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe' AND (toLower(d.body) CONTAINS 'just joined' OR toLower(d.body) CONTAINS 'started' OR toLower(d.body) CONTAINS 'i am new' OR toLower(d.body) CONTAINS 'new position' OR toLower(d.body) CONTAINS 'first day' OR toLower(d.body) CONTAINS 'onboarding') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "oCfaBe9C1iaLw6WfCxgZUiv7pmhdRTWL", "tool_name": "fulltext_search", "arguments": {"query": "\"first day\" OR \"start date\" OR \"welcome new employee\" StreamVibe", "top_k": 10, "rerank": false}}, {"tool_call_id": "MGccxFDAW2XS3wqyhbOKvRLEDGTzdApt", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date < date('2024-03-20') AND d.body CONTAINS 'StreamVibe' AND (toLower(d.body) CONTAINS 'just joined' OR toLower(d.body) CONTAINS 'started' OR toLower(d.body) CONTAINS 'first day' OR toLower(d.body) CONTAINS 'new position' OR toLower(d.body) CONTAINS 'onboarding' OR toLower(d.body) CONTAINS 'i am new') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, substring(d.body, 0, 600) AS snippet ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "syUIYUV4Q6A6GKJin7qhcIDvvLuVXh3M", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date < date('2024-03-20') AND (toLower(d.body) CONTAINS 'first day' OR toLower(d.body) CONTAINS 'just joined' OR toLower(d.body) CONTAINS 'started my new' OR toLower(d.body) CONTAINS 'i am new at' OR toLower(d.body) CONTAINS 'new hire' OR toLower(d.body) CONTAINS 'joining streamvibe') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "FJvE9m2k5900OidVOW31vBnzIdECdNAu", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person) RETURN p.name AS name, p.job_title AS job_title, p.company AS company LIMIT 200"}}, {"tool_call_id": "B28d2katgsLLLLKgxN4i3BmSpAXuVvMS", "tool_name": "fulltext_search", "arguments": {"query": "first day at StreamVibe Studios", "top_k": 20, "rerank": false}}, {"tool_call_id": "WavzJpL8e7NrtZ3NgV40TyDCQa25rOJe", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date < date('2024-03-20') AND (toLower(d.body) CONTAINS 'first day' OR toLower(d.body) CONTAINS 'starting at streamvibe' OR toLower(d.body) CONTAINS 'started my new position' OR toLower(d.body) CONTAINS 'just joined streamvibe') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, substring(d.body,0,400) AS snippet LIMIT 200"}}, {"tool_call_id": "45kK0d7WJG2LzZd4aIEsGeoyfBa9fhgB", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.body) CONTAINS 'first day at streamvibe' OR toLower(d.body) CONTAINS 'starting at streamvibe' OR toLower(d.body) CONTAINS 'just joined streamvibe' OR toLower(d.body) CONTAINS 'started my new position at streamvibe' OR toLower(d.body) CONTAINS 'new to streamvibe studios' OR toLower(d.body) CONTAINS 'joined streamvibe studios as an employee' RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, substring(d.body,0,300) AS snippet LIMIT 200"}}, {"tool_call_id": "GtZmnyWteyiTjAEC9zY2XPl37NXC8LQZ", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'StreamVibe Studios' AND d.date < date('2024-03-20') AND (toLower(d.body) CONTAINS 'joined' OR toLower(d.body) CONTAINS 'started' OR toLower(d.body) CONTAINS 'new position' OR toLower(d.body) CONTAINS 'new employee' OR toLower(d.body) CONTAINS 'day one' OR toLower(d.body) CONTAINS 'onboard') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, substring(d.body,0,300) AS snippet LIMIT 200"}}, {"tool_call_id": "KALnbV6qYLIUZrH9dN3UqWuPgREMjV8H", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date ORDER BY d.date DESC LIMIT 15"}}, {"tool_call_id": "Zot0H5PsCkDdD5wczj31nnWQeLWe6yYg", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date < date('2024-03-20') AND (toLower(d.body) CONTAINS 'i just started' OR toLower(d.body) CONTAINS 'my start' OR toLower(d.body) CONTAINS 'joining the company' OR toLower(d.body) CONTAINS 'welcome to the team' OR toLower(d.body) CONTAINS 'first week' OR toLower(d.body) CONTAINS 'probation' OR toLower(d.body) CONTAINS 'hired') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, substring(d.body,0,250) AS snippet LIMIT 200"}}, {"tool_call_id": "xfV2y9WJWbwvYaYelVJ1SB8P12szeN9s", "tool_name": "fulltext_search", "arguments": {"query": "new hire onboarding orientation start date company welcome", "top_k": 10, "rerank": true}}]
+True Answer: 100
+--- Run statistics ---
+Elapsed: 30.93 s
+Input tokens: 193763
+Output tokens: 2979
+Total tokens: 196742
+Model calls: 10
+  Call 1: input 3794, output 165, total 3959
+  Call 2: input 9644, output 295, total 9939
+  Call 3: input 10279, output 335, total 10614
+  Call 4: input 13660, output 370, total 14030
+  Call 5: input 14637, output 207, total 14844
+  Call 6: input 21047, output 60, total 21107
+  Call 7: input 26318, output 306, total 26624
+  Call 8: input 27833, output 224, total 28057
+  Call 9: input 29527, output 234, total 29761
+  Call 10: input 37024, output 783, total 37807
+End-to-end output tokens/second: 96.31
+--------------------------------------------------
+Question: Who started working at StreamVibe Studios during March of 2024?
+Answer: Based on the retrieved evidence, **10 people state in March 2024 emails that they had just started at StreamVibe Studios** — all of them in emails dated 2024-03-30:
+
+| Person | Job title | Evidence |
+|---|---|---|
+| Michelle Fritsch | Marketing Specialist | email_Technical_production_standards_d1b4.txt — "I just joined StreamVibe Studios as an employee" |
+| Germaine Alcolea | Attorney | email_Multi-platform_publishing_protocols_4586.txt — "I just started working at StreamVibe Studios" |
+| Michelle Gregory | Marketing Specialist | email_Content_format_specifications_92f6.txt — "I started my new position at StreamVibe Studios this morning" |
+| Michelle Robertson | Marketing Specialist | email_Editorial_workflow_optimization_51f1.txt — "I've started at StreamVibe Studios this Monday" |
+| Nathalie Miltenburg | Accountant | email_Engagement_measurement_tools_b3c4.txt — "I just joined StreamVibe Studios as an employee" |
+| Thomas Conceicao | Content Creator | email_Subscriber_growth_tactics_f617.txt — "my first day at StreamVibe Studios" |
+| Elin Echeverria | Coordinator | email_Editorial_workflow_optimization_ffa8.txt — "starting at StreamVibe Studios today" |
+| Isabel Allain | Producer | email_Flight_delay_stories_5a09.txt — "I just joined StreamVibe Studios as an employee" |
+| Patricia Bouchet | Systems Administrator | email_Creative_feedback_integration_403f.txt — "today marks my first day at StreamVibe Studios" |
+| Jeffrey Peixoto | Systems Administrator | email_Content_approval_workflows_8905.txt — "I'm new to StreamVibe Studios starting this week" |
+
+Caveats: `:Person` nodes have no verified start-date property, so this list comes only from self-declared start statements in March 2024 emails; other new hires may not have announced their start in this period. Two March emails mention joining the Vendor Management Team (Elizabeth Mispelen, Michelle Collins) — that is a team assignment rather than a stated company start date, so they are excluded.
+Tool calls: [{"tool_call_id": "aYo13LYaGsGtj1mricblNLGe4XCb4GY7", "tool_name": "fulltext_search", "arguments": {"query": "new hire start date StreamVibe", "top_k": 10}}, {"tool_call_id": "WPh6G1LBKL3Rr3GZA6JQHcFpvbH8foEY", "tool_name": "fulltext_search", "arguments": {"query": "join StreamVibe Studios March 2024", "top_k": 10}}, {"tool_call_id": "oZuRMiLWSbVpXWg6SuUcE6G0lf5VuJZ9", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'new position' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'started my') RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "Cxr93PTWMTMC0V954nhInwg8mWs7fZ8O", "tool_name": "fulltext_search", "arguments": {"query": "first day on the job starting Monday new role joined team", "top_k": 10}}, {"tool_call_id": "U86OF1kO2WUvzecS4eQDdNMUtkRZi3Sk", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'starting at StreamVibe' OR d.body CONTAINS 'joined Vendor Management' OR d.body CONTAINS 'started my new position' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'I have just joined' OR d.body CONTAINS 'first day') RETURN d.file_name, d.subject, d.date, p.name, p.job_title, p.email LIMIT 50"}}, {"tool_call_id": "Bm5beHVa4pqlnb4EVtx4uQeJ1ouavEim", "tool_name": "fulltext_search", "arguments": {"query": "welcome onboard new employee announcement joining StreamVibe Studios this month", "top_k": 10}}, {"tool_call_id": "IZPWIaUU4jrGUL3j2URBDoIixIcWye3j", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'I just joined' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'starting at StreamVibe' OR d.body CONTAINS 'started my new position' OR d.body CONTAINS 'joined Vendor Management Team' OR d.body CONTAINS 'joined StreamVibe Studios' OR d.body CONTAINS 'first day') RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "71XFgnGXftu174rsnZMfii7FTOX2LZj4", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.file_name IN ['email_Content_approval_workflows_22c6.txt','email_Audience_feedback_analysis_16ca.txt','email_Multi-platform_publishing_protocols_6d83.txt','email_Platform_optimization_requirements_b640.txt','email_Quality_control_processes_8e34.txt','email_Engagement_measurement_tools_f385.txt','email_Engagement_measurement_tools_7579.txt','email_Multi-platform_publishing_protocols_e7b7.txt','email_Engagement_measurement_tools_1d0a.txt','email_Editorial_workflow_optimization_4cd3.txt','email_Content_approval_workflows_4426.txt','email_Content_approval_workflows_c197.txt','email_Technical_production_standards_d1b4.txt','email_Flight_delay_stories_5a09.txt'] RETURN d.file_name, d.body LIMIT 14"}}, {"tool_call_id": "lQv1hO0qLh9TBLCEYeAh0h97mXjJgrue", "tool_name": "fulltext_search", "arguments": {"query": "\"started working at StreamVibe Studios\"", "top_k": 10}}, {"tool_call_id": "DBgzAVVPPcWnV4B3WE0N1eLsMBt2szCc", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'my first day' OR d.body CONTAINS 'my start date' OR d.body CONTAINS 'joined the team this week' OR d.body CONTAINS 'welcome to the team' OR d.body CONTAINS 'onboarding' OR d.body CONTAINS 'hired') RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "3sUdqJhXoD9ISkYGMKVaNVqwFpDdlymy", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.file_name IN ['email_Multi-platform_publishing_protocols_4586.txt','email_Multi-platform_publishing_protocols_0c73.txt','email_Technical_production_standards_9033.txt','email_Technical_production_standards_a1fc.txt','meeting_minute_Upcoming_Projects_and_Assignments_7b97.txt'] RETURN d.file_name, d.body LIMIT 5"}}, {"tool_call_id": "VQ8ak6lsM1nStWaFrhTgWNUlsf5wt66V", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'new to StreamVibe Studios' OR d.body CONTAINS 'starting at StreamVibe Studios' OR d.body CONTAINS 'started at StreamVibe Studios' OR d.body CONTAINS 'new position at StreamVibe Studios' OR d.body CONTAINS 'first day at StreamVibe') RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "Bg0SPFjVDDc8See4Yi366IEiub5SWNbm", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.file_name IN ['email_Editorial_workflow_optimization_51f1.txt','email_Subscriber_growth_tactics_f617.txt','email_Creative_feedback_integration_403f.txt','email_Engagement_measurement_tools_b3c4.txt'] RETURN d.file_name, d.body LIMIT 4"}}, {"tool_call_id": "FrfHVdYdSTlB28y4GWo9mn0TppNqGCJj", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'I just started working at StreamVibe' OR d.body CONTAINS 'started working at StreamVibe Studios' OR d.body CONTAINS 'started at StreamVibe Studios' OR d.body CONTAINS 'first day at StreamVibe Studios' OR d.body CONTAINS 'I just joined StreamVibe Studios as an employee' OR d.body CONTAINS 'started my new position at StreamVibe Studios') RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "QtOEYVfxe3NDpdYYHjK2xGCJilqaWHTR", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'starting today' OR d.body CONTAINS 'starting Monday' OR d.body CONTAINS 'this week marks my' OR d.body CONTAINS 'my first week at StreamVibe' OR d.body CONTAINS 'beginning at StreamVibe Studios' OR d.body CONTAINS 'I am new to StreamVibe' OR d.body CONTAINS 'I'm new to StreamVibe') RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "GbCDMzL5eMKegVSN3o74FJ5yXR2lwaII", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'starting today' OR d.body CONTAINS 'starting Monday' OR d.body CONTAINS 'my first week at StreamVibe' OR d.body CONTAINS 'beginning at StreamVibe Studios' OR d.body CONTAINS 'new to StreamVibe Studios' OR d.body CONTAINS 'just started at StreamVibe') RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "n7Jd1F0YN6UlzATtF548hSXJsUw4Gsxb", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.body CONTAINS 'new to StreamVibe Studios' AND NOT d.body CONTAINS 'new to StreamVibe Studios''s' RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "DxjyRMfabBqCamkCmJ1cip0j3ml0QWPd", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.body CONTAINS 'new to StreamVibe Studios' AND d.body CONTAINS 'starting this week' RETURN d.file_name, d.subject, d.date, p.name, p.job_title LIMIT 20"}}, {"tool_call_id": "K0pcCPOTYaXbiKtt6HqpOSWAQZp5oXcz", "tool_name": "fulltext_search", "arguments": {"query": "\"starting this week\" \"new to StreamVibe Studios\"", "top_k": 10}}, {"tool_call_id": "MDsJQmVNHhLoARSNIXccWjpo5EoYiasK", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:SENT]->(d:Document) WHERE d.date >= date('2024-03-01') AND d.date <= date('2024-03-31') AND (d.body CONTAINS 'first day at StreamVibe Studios' OR d.body CONTAINS 'I just joined StreamVibe Studios' OR d.body CONTAINS 'I just started working at StreamVibe Studios' OR d.body CONTAINS 'started at StreamVibe Studios this Monday' OR d.body CONTAINS 'started my new position at StreamVibe Studios' OR d.body CONTAINS 'starting at StreamVibe Studios today' OR d.body CONTAINS 'joined StreamVibe Studios as an employee') RETURN d.file_name, d.subject, d.date, p.name, p.job_title ORDER BY d.date LIMIT 50"}}]
+True Answer: ['Germana Kroll', 'Elin Echeverria', 'Ingried Renteria', 'Michelle Gregory', 'Patricia Bouchet', 'Jean Valentine', 'Isabel Allain', 'Dennis Hardy', 'Thomas Conceicao', 'Adelina Traore', 'Elizabeth Mispelen', 'Germaine Alcolea', 'Erika Giovine', 'Ronald Olsson', 'Michelle Robertson', 'Jeffrey Peixoto', 'Phileine Goncalves', 'James Berg', 'Nathalie Miltenburg', 'Elizabeth Zecchini', 'Brenda Hurst', 'Michelle Fritsch']
+--- Run statistics ---
+Elapsed: 30.36 s
+Input tokens: 360411
+Output tokens: 3770
+Total tokens: 364181
+Model calls: 15
+  Call 1: input 3789, output 164, total 3953
+  Call 2: input 8588, output 285, total 8873
+  Call 3: input 12522, output 215, total 12737
+  Call 4: input 16497, output 174, total 16671
+  Call 5: input 18533, output 236, total 18769
+  Call 6: input 22258, output 205, total 22463
+  Call 7: input 25293, output 293, total 25586
+  Call 8: input 27859, output 107, total 27966
+  Call 9: input 29163, output 186, total 29349
+  Call 10: input 30071, output 182, total 30253
+  Call 11: input 30527, output 169, total 30696
+  Call 12: input 32955, output 91, total 33046
+  Call 13: input 33335, output 136, total 33471
+  Call 14: input 33911, output 367, total 34278
+  Call 15: input 35110, output 960, total 36070
+End-to-end output tokens/second: 124.17
+--------------------------------------------------
+Question: Who set up the meeting titled latency recovery correlation analysis review?
+Answer: **Adam Garcia** organized that meeting.
+
+- Document: `calendar_invite_adam_garcia_57ea.txt` — subject "Latency recovery correlation analysis Review", dated 2024-02-02, with the graph relationship (:Person)-[:ORGANIZED]->(:Document) pointing to Adam Garcia.
+Tool calls: [{"tool_call_id": "XxGuSfHNKOUm14Q30oliv1Fh12vhlNmw", "tool_name": "fulltext_search", "arguments": {"query": "latency recovery correlation analysis review", "top_k": 5}}, {"tool_call_id": "l08x4riNVGwZr8uwE8W7AC7NSvy4r2FX", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'correlation analysis' OPTIONAL MATCH (p:Person)-[:ORGANIZED]->(d) RETURN d.file_name, d.subject, d.date, p.name AS organizer LIMIT 20"}}]
+True Answer: Adam Garcia
+--- Run statistics ---
+Elapsed: 2.13 s
+Input tokens: 9360
+Output tokens: 210
+Total tokens: 9570
+Model calls: 2
+  Call 1: input 3784, output 139, total 3923
+  Call 2: input 5576, output 71, total 5647
+End-to-end output tokens/second: 98.48
+--------------------------------------------------
+Question: Who attended the Process Improvement Team Standup meeting?
+Answer: Attendees of the **Process Improvement Team Standup** (same roster in both occurrences, 2024-01-03 and 2024-02-02):
+
+1. Beverley Trujillo (organizer/sender of the calendar invites)
+2. Cristina Hagman
+3. Denis Garrido
+4. Eric Leclercq
+5. Darko Oostendorp
+6. Christie Dippel
+7. Megan Amo
+8. Azra Demir
+9. Maximilian Rocca
+10. Gustav Overdijk
+11. Declan Pisano
+12. Luciano Richards
+
+Source: `calendar_invite_beverley_trujillo_7908.txt` (2024-01-03) and `calendar_invite_beverley_trujillo_3858.txt` (2024-02-02). A later meeting minute (`meeting_minute_Weekly_Team_Standup_ca80.txt`, 2024-03-04) for the same subject names the same people (Luciano, Declan, Gustav, Maximilian, Azra, Megan Amo, Christie, Darko Oostendorp, Eric, Denis Garrido, Cristina Hagman) but has no `ATTENDED` graph links, so attendance isn't recorded for that occurrence.
+
+Note: this roster is distinct from the "Process Improvement Team All-Hands" (Linda Rodriguez, James Moreira, James Vera, Elizabeth Allan, Elizabeth Davis, Elizabeth Gaytan, Thomas Manjon, James Silva).
+Tool calls: [{"tool_call_id": "81yel7ud5IefpPV9jqu84ZHU78VewhG0", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Process Improvement' OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name, d.subject, d.date, p.name AS attendee LIMIT 50"}}, {"tool_call_id": "FJ0ttIdzpfHp0I8lVMejdBxOu5dmGtR3", "tool_name": "fulltext_search", "arguments": {"query": "Process Improvement Team Standup", "rerank": false}}, {"tool_call_id": "CuNC57X2VPWajBUORnY1cO3ZWA6W6QMJ", "tool_name": "count_items", "arguments": {"items": ["Cristina Hagman", "Beverley Trujillo", "Denis Garrido", "Eric Leclercq", "Darko Oostendorp", "Christie Dippel", "Megan Amo", "Azra Demir", "Maximilian Rocca", "Gustav Overdijk", "Declan Pisano", "Luciano Richards"]}}]
+True Answer: ['Declan Pisano', 'Denis Garrido', 'Megan Amo', 'Luciano Richards', 'Azra Demir', 'Gustav Overdijk', 'Maximilian Rocca', 'Eric Leclercq', 'Christie Dippel', 'Cristina Hagman', 'Darko Oostendorp', 'Beverley Trujillo']
+--- Run statistics ---
+Elapsed: 7.71 s
+Input tokens: 26915
+Output tokens: 1013
+Total tokens: 27928
+Model calls: 3
+  Call 1: input 3782, output 125, total 3907
+  Call 2: input 11489, output 548, total 12037
+  Call 3: input 11644, output 340, total 11984
+End-to-end output tokens/second: 131.39
+--------------------------------------------------
+Question: What are the titles of all meetings attached to production budget reconciliation & financial control framework?
+Answer: Documents referencing the **Production Budget Reconciliation & Financial Control Framework** project (all tagged `:Document` with `:Agenda` or `:Meeting` labels) are three in total, and all carry the same subject title — **"Finance & Administration Department Meeting"**:
+
+| File name (title) | Type | Date | How it relates to the framework |
+|---|---|---|---|
+| `agenda_Department_Communication_and_Updates_1837.txt` | Agenda | 2024-01-04 | Framework listed as initiative #2 — building its "supporting structures" |
+| `agenda_Major_Initiative_Planning_7c59.txt` | Agenda | 2024-02-05 | First target date hit with all components fully operational |
+| `meeting_minute_Budget_and_Resource_Allocation_Review_6e77.txt` | Meeting (minutes) | 2024-03-04 | Framework reported at 70% completion |
+
+So the meeting titles are: "Finance & Administration Department Meeting" (×3), documented in the file names above.
+
+Note: the first search also returned documents about a *different* project, "Production Budget Reconciliation & Close-Out System" (`meeting_minute_Stakeholder_Communication_Plan_2e54.txt`), which I excluded since it is not the framework named in your question.
+Tool calls: [{"tool_call_id": "doiOQ1JH3gfdlvVGmpKYy2ppz8Oq40dj", "tool_name": "fulltext_search", "arguments": {"query": "production budget reconciliation & financial control framework"}}, {"tool_call_id": "8QWQMgAxwgGUq7EYtYFc0u6oRt7OM0ML", "tool_name": "cypher_query", "arguments": {"query": "MATCH (m:Document) WHERE CONTAINS(m.subject, 'budget reconciliation') RETURN m.file_name, m.subject, m.date LIMIT 200"}}, {"tool_call_id": "l4ccWVAhqk0CH3gBfJuYivQLBTYdtEo1", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Production Budget Reconciliation & Financial Control Framework' RETURN d.file_name, d.subject, labels(d), d.date LIMIT 200"}}, {"tool_call_id": "j1HcDVQXqgpRsVwVCkIBx5zZWOvoVhng", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'Production Budget Reconciliation & Financial Control Framework' RETURN d.file_name, d.subject, labels(d), d.date LIMIT 200"}}, {"tool_call_id": "tUqAXRe3cCqEdYSPRBm5rlkhv4wcUAHZ", "tool_name": "fulltext_search", "arguments": {"query": "\"Production Budget Reconciliation & Financial Control Framework\"", "top_k": 20}}]
+True Answer: ['Finance & Administration Department Meeting']
+--- Run statistics ---
+Elapsed: 7.42 s
+Input tokens: 31364
+Output tokens: 973
+Total tokens: 32337
+Model calls: 4
+  Call 1: input 3789, output 130, total 3919
+  Call 2: input 8409, output 230, total 8639
+  Call 3: input 8894, output 144, total 9038
+  Call 4: input 10272, output 469, total 10741
+End-to-end output tokens/second: 131.21
+--------------------------------------------------
+Question: Which monthly meetings about team communication and workflow alignment occurred during Q1 of 2024?
+Answer: Two documents in the knowledge base are explicitly minutes of "Team Communication and Workflow Alignment" meetings, both for the Facilities Team, and both fall in Q1 2024 (2024‑01‑01 → 2024‑03‑31):
+
+1. **2024‑01‑01** — `meeting_minute_Team_Communication_and_Workflow_Alignmen_c27b.txt`, subject "Facilities Team Team Meeting" — aligning on workflow priorities and initiative progress (social media content assembly with Justin Anderson ~25%, Gaelle ~15–25%; Clara Perry comparing rough cut assembly methodologies). Attendees named in the body: Clarissa, Gaelle, Thierry Zaccardo, Justin, Maria, Samuel Jesus, Gabriel, Dave.
+2. **2024‑02‑02** — `meeting_minute_Team_Communication_and_Workflow_Alignmen_f896.txt`, subject "Facilities Team Team Huddle" — keeping communication open and flagging blockers (cross‑platform performance verification trial runs, stream failover mechanism testing, failover recovery documentation, regional performance baseline documentation). Attendees named: Ann‑Louise, Marcelo Vincent, Cynthia Corral, Noa, Luara.
+
+Supporting evidence of the monthly cadence: calendar invites with the subject "Facilities Team Team Meeting" were issued for **2024‑01‑31** (`calendar_invite_charlene_berends_a7c6.txt`) and **2024‑03‑01** (`calendar_invite_charlene_berends_8e6f.txt`), i.e., a monthly recurrence. However, no meeting minutes with that title exist for those months — the March 4 Facilities Team meetings are minutes of other types ("Problem‑Solving and Roadblock Discussion", "Process Improvement Discussion"), so only the two workflow‑alignment minutes above are directly supported.
+
+Note: no `:Person`-to-document `ATTENDED` relationships are recorded for either meeting minute, so the attendee lists above come only from the names in the document bodies.
+Tool calls: [{"tool_call_id": "joP4DRcio9LNYCZGvPjzU0qF5DKyjDYm", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "dZx9nIS5uoZl2lCTct3IkQh5KO7ruJre", "tool_name": "vector_search", "arguments": {"query": "monthly meeting team communication workflow alignment", "top_k": 10, "rerank": true}}, {"tool_call_id": "rGwobiMizP07gxzXv2DeOECRj0zcMd8K", "tool_name": "fulltext_search", "arguments": {"query": "monthly", "top_k": 10, "rerank": false}}, {"tool_call_id": "gFyX8MuL8D0wzz5vqO9Rrwuo5bgqsewD", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "u5M846VcWiJguBqIQkCXwcUrfyjRA2lI", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Team_Communication' RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, d.body AS body LIMIT 50"}}, {"tool_call_id": "7n6JhsFe1qjnzOZ0UiZQ7BlR2xMiSqia", "tool_name": "fulltext_search", "arguments": {"query": "\"Team Communication and Workflow Alignment\"", "top_k": 20, "rerank": false}}, {"tool_call_id": "r2LXzS4Fv1tLOHckqEESkcPaO43Xny18", "tool_name": "fulltext_search", "arguments": {"query": "Facilities Team Team Meeting monthly sync workflow alignment", "top_k": 20, "rerank": false}}, {"tool_call_id": "stZJJKk8l6oiPkZxQ3i4eSPSCAVi5Lqv", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Facilities Team' RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "Avsn3JLiNpqi3mejrvTleROZ30O5n629", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Team_Communication' OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date, collect(p.name) AS attendees LIMIT 50"}}]
+True Answer: ['Facilities Team Team Huddle', 'Facilities Team Team Meeting']
+--- Run statistics ---
+Elapsed: 16.62 s
+Input tokens: 102098
+Output tokens: 1508
+Total tokens: 103606
+Model calls: 6
+  Call 1: input 3792, output 122, total 3914
+  Call 2: input 7338, output 203, total 7541
+  Call 3: input 18601, output 214, total 18815
+  Call 4: input 19674, output 129, total 19803
+  Call 5: input 26206, output 249, total 26455
+  Call 6: input 26487, output 591, total 27078
+End-to-end output tokens/second: 90.73
+--------------------------------------------------
+Question: What is the total number of times the stream failover incident review review meeting occurred?
+Answer: The "Stream failover incident review Review" meeting appears in **5 documents** in the knowledge base:
+
+| Date | File |
+|---|---|
+| 2024-01-30 | agenda_Quality_Review_and_Standards_Alignment_a9a4.txt |
+| 2024-02-13 | agenda_Task_Ownership_and_Accountability_7f31.txt |
+| 2024-02-27 | agenda_Testing_and_Validation_Checkpoint_d1a4.txt |
+| 2024-03-12 | calendar_invite_svetlana_wiek_f314.txt |
+| 2024-03-26 | meeting_minute_Next_Steps_and_Action_Items_3a0d.txt |
+
+So the total number of occurrences is **5**.
+Tool calls: [{"tool_call_id": "OrWn5ZaTtpLExXe7IAwzxJIw9mr8tATc", "tool_name": "fulltext_search", "arguments": {"query": "stream failover incident review", "top_k": 10}}, {"tool_call_id": "N8HbR8HRUsjPbIhPxImm0Hz3OlfB7cLx", "tool_name": "fulltext_search", "arguments": {"query": "failover"}}, {"tool_call_id": "11WSJStvxmWns1SAXaZicZqsbdTwgD8w", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject = 'Stream failover incident review Review' RETURN d.file_name AS file_name, d.subject AS subject, d.date AS date ORDER BY date LIMIT 200"}}]
+True Answer: 5
+--- Run statistics ---
+Elapsed: 4.26 s
+Input tokens: 23655
+Output tokens: 426
+Total tokens: 24081
+Model calls: 3
+  Call 1: input 3789, output 131, total 3920
+  Call 2: input 9722, output 91, total 9813
+  Call 3: input 10144, output 204, total 10348
+End-to-end output tokens/second: 100.03
+--------------------------------------------------
+Question: How many occurrences of the task: promotional materials alignment review meeting were there in quarter 1 of 2024?
+Answer: There was **1 occurrence** of the "Task: promotional materials alignment review" meeting in Q1 2024.
+
+- `agenda_Task_Progress_and_Status_Update_de6d.txt` — subject "Task: promotional materials alignment review", dated 2024-01-12 (Agenda document), noting the task was ~90% complete and focused on finalizing outstanding items.
+
+A graph search for subjects containing "promotional materials alignment" returned only this single document, so no additional occurrences are recorded in the knowledge base for the quarter.
+Tool calls: [{"tool_call_id": "bUJXuJ2ZShubfsCHs8s9iFEksxG1RjE9", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "BXBO4ztwwBHK3b134QY7bsGrlY3JLLod", "tool_name": "fulltext_search", "arguments": {"query": "promotional materials alignment review", "rerank": false, "top_k": 20}}, {"tool_call_id": "bd8ihUNfqFH5DHhZLh7Y8GMMZK6lkwwn", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.subject) CONTAINS 'promotional materials alignment' RETURN d.file_name, d.subject, labels(d) AS doc_labels, d.date ORDER BY d.date LIMIT 50"}}]
+True Answer: 1
+--- Run statistics ---
+Elapsed: 4.26 s
+Input tokens: 22366
+Output tokens: 469
+Total tokens: 22835
+Model calls: 3
+  Call 1: input 3797, output 149, total 3946
+  Call 2: input 9179, output 128, total 9307
+  Call 3: input 9390, output 192, total 9582
+End-to-end output tokens/second: 110.07
+--------------------------------------------------
+Question: Were there executive meetings discussing Team Morale and Culture Check between Mar 17th and 21st, 2024?
+Answer: No — there is no evidence of a "Team Morale and Culture Check" meeting in that window.
+
+- A full-text search for the phrase "Culture Check" returned zero matching documents anywhere in the corpus, and no document dated Mar 17–21, 2024 has "Culture" or "Morale" in its subject.
+- All 12 meeting-minute documents dated Mar 17–21, 2024 are about project/technical work or one-to-one check-ins: playback performance verification (meeting_minute_Timeline_and_Deliverable_Planning_e7d6.txt, 2024-03-18), Production Budget Template Library review (…_101d.txt, 2024-03-18), Netflix Content Acquisition Template System Review (…_8321.txt, 2024-03-20), multi-studio deployment validation (…_eb53.txt, 2024-03-18 and …_1b4b.txt, 2024-03-19), cross-studio integration testing (…_90dc.txt, 2024-03-21), multi-studio protocol deployment (…_975a.txt, 2024-03-21), cross-studio protocol integration (…_de8b.txt, 2024-03-20), Multi-Platform Release Calendar & Compliance Tracker (…_c271.txt, 2024-03-21), and three interpersonal meetings: Jose Antonio Centeno & Aida Casale Check-in (meeting_minute_Team_Dynamics_and_Collaboration_Feedback_668f.txt, 2024-03-21), Justin Anderson + Charlene Berends Sync (…_4399.txt, 2024-03-18), and Raymond Reeves <> Michele Pieper (meeting_minute_Manager-Report_Relationship_Check-In_e38e.txt, 2024-03-21).
+
+Closest adjacent items (outside the window or on adjacent topics): agenda_Team_Dynamics_and_Collaboration_Feedback_d018.txt ("Elizabeth Allan x Elizabeth Gaytan Meeting", 2024-02-22) explicitly mentions team morale, and several "Community building strategies" emails on Mar 18–19 touch on team culture/morale — but none is titled or framed as a "Team Morale and Culture Check" executive meeting.
+Tool calls: [{"tool_call_id": "nv88STMxSeV3OPBmt4PqQSpvLIEOOaQI", "tool_name": "fulltext_search", "arguments": {"query": "Team Morale and Culture Check", "top_k": 20, "rerank": false}}, {"tool_call_id": "gCLjb4npydRFIFIHMIKzvp6ByYy9nZ0i", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-03-17') AND d.date <= date('2024-03-21') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "XK624bX7yFyfkReNDVtMZ4Hw8ig4Sx3C", "tool_name": "fulltext_search", "arguments": {"query": "\"Culture Check\"", "top_k": 20, "rerank": false}}, {"tool_call_id": "1XqaRVSZeHqlqRTY5nPX0gIor6wv0Eqo", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-03-17') AND d.date <= date('2024-03-21') AND d:Meeting RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "jDkmaY7AEAg6TMp7lBQg7Qz50QplZ0Em", "tool_name": "vector_search", "arguments": {"query": "morale and culture check meeting executive leadership team culture check-in", "top_k": 10}}, {"tool_call_id": "DDG9HBZe5hVmY2Y1qIvwA65eVxKP5hAC", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-03-17') AND d.date <= date('2024-03-21') AND (d.subject CONTAINS 'ulture' OR d.subject CONTAINS 'orale') RETURN d.file_name, d.subject, d.date LIMIT 200"}}]
+True Answer: False
+--- Run statistics ---
+Elapsed: 14.97 s
+Input tokens: 61016
+Output tokens: 1429
+Total tokens: 62445
+Model calls: 4
+  Call 1: input 3801, output 200, total 4001
+  Call 2: input 17346, output 477, total 17823
+  Call 3: input 18370, output 149, total 18519
+  Call 4: input 21499, output 603, total 22102
+End-to-end output tokens/second: 95.49
+--------------------------------------------------
+Question: What are the titles of the meetings about quality assurance and testing review that took place during the week of Monday, March 4, 2024?
+Answer: During the week of Monday, March 4, 2024 (Mar 4–10), the documents belonging to the **"Quality Assurance and Testing Review"** series are:
+
+- **HEVC H.265 Codec Migration & Hardware Acceleration Setup Status Update** — 2024-03-04 (agenda_Quality_Assurance_and_Testing_Review_5782.txt)
+- **Netflix Content Placement Negotiation Framework Project Meeting** — 2024-03-06 (agenda_Quality_Assurance_and_Testing_Review_4b53.txt)
+
+Note: both are agenda-type documents (Agenda label), so no meeting-minutes document was found for those two occurrences.
+
+A related quality-themed meeting minutes record in that week is:
+
+- **Cross-platform performance verification Review** — 2024-03-05 (meeting_minute_Quality_Review_and_Standards_Alignment_3b0b.txt, Quality Review and Standards Alignment series)
+
+Other QA/testing-flavored meetings that week exist but are in different series (e.g., "Task: playback performance verification" (2024-03-04) and "Cross-region failover validation Review" (2024-03-05)); whether you count those depends on how strictly you define "quality assurance and testing review."
+Tool calls: [{"tool_call_id": "cwI2ch17y17YvslrppcH3OECR3i88YGl", "tool_name": "resolve_date_range", "arguments": {"period": "week of 2024-03-04"}}, {"tool_call_id": "b6CG9YBpjDmXWsPF6KBInqxWBCabrLg4", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document:Meeting) WHERE d.date >= date('2024-03-04') AND d.date <= date('2024-03-08') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "EfyX1XVQ2JzneNHPWThHAIIP2D6iM1ZY", "tool_name": "fulltext_search", "arguments": {"query": "quality assurance testing review", "top_k": 10, "rerank": false}}, {"tool_call_id": "3cov4dyQ5jyEfNLR2Z4KiYpYLPbKjgTq", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-03-04') AND d.date <= date('2024-03-10') AND (toLower(d.subject) CONTAINS 'quality' OR toLower(d.subject) CONTAINS 'test' OR toLower(d.subject) CONTAINS 'assurance') RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "kGf1tuWGiVHWW6NLfjZtUCAoWHPg6TRQ", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-03-04') AND d.date <= date('2024-03-10') AND d:Meeting RETURN d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "VjzfFRfxnmhd45mkSB7eSDkyo3GnjdGp", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-03-04') AND d.date <= date('2024-03-10') AND (toLower(d.subject) CONTAINS 'verification' OR toLower(d.subject) CONTAINS 'validation' OR toLower(d.subject) CONTAINS 'performance' OR toLower(d.file_name) CONTAINS 'quality') RETURN labels(d), d.file_name, d.subject, d.date LIMIT 200"}}, {"tool_call_id": "O3M6EFpQAkzz3xDiroScMtHZyWvbvOB5", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'Quality_Assurance_and_Testing_Review' RETURN labels(d), d.file_name, d.subject, d.date LIMIT 200"}}]
+True Answer: ['Netflix Content Placement Negotiation Framework Project Meeting', 'HEVC H.265 Codec Migration & Hardware Acceleration Setup Status Update']
+--- Run statistics ---
+Elapsed: 15.12 s
+Input tokens: 54758
+Output tokens: 1979
+Total tokens: 56737
+Model calls: 5
+  Call 1: input 3804, output 196, total 4000
+  Call 2: input 6699, output 353, total 7052
+  Call 3: input 10413, output 609, total 11022
+  Call 4: input 16418, output 67, total 16485
+  Call 5: input 17424, output 754, total 18178
+End-to-end output tokens/second: 130.88
+--------------------------------------------------
+Question: Who was absent from at least one occurrence of the Working Session: regional encoding configuration meeting?
+Answer: **Evidence found:** there is only **one** occurrence of that meeting series in the knowledge base:
+
+- `meeting_minute_Dependency_and_Blocker_Resolution_3342.txt` — subject **"Working Session: regional encoding configuration"**, dated **2024-01-23** (labels: Document, Meeting)
+
+People linked to it in the graph:
+- **Benjamin Galuppi** (`:SENT`) — the author of the minutes, who opens it with "Thanks for putting in the time on our working session today"
+- **Ann-Louise Hill** (`:RECEIVED`) — the addressed recipient; the body says "You and I are putting finishing touches on regional encoding configuration, about 95% complete"
+
+**Answer:** No one can be identified as absent. Both documented participants — Benjamin Galuppi and Ann-Louise Hill — are described in the minutes as having taken part, and neither is flagged as missing from any session. In fact, no `:ATTENDED` relationship is recorded for this meeting document at all (the query returned no person), so absence cannot be established from the graph.
+
+Caveat: subject/file-name searches over "regional encoding" and "encoding configuration" returned only this single document, so there is no second occurrence to compare attendance against — the "at least one occurrence" premise in your question isn't supported by the retrieved records. Related documents mentioning the regional encoding configuration work (`email_Editorial_workflow_optimization_c545.txt`, `email_Viewer_retention_metrics_f1c6.txt`, `email_Quality_control_processes_4e59.txt`) are emails, not meeting occurrences of that series.
+Tool calls: [{"tool_call_id": "ArSX5UREDT8joFhGqg0sUHyEo5uEaQRX", "tool_name": "fulltext_search", "arguments": {"query": "Working Session: regional encoding configuration", "top_k": 20, "rerank": false}}, {"tool_call_id": "quJWxwWh5QBOLLuCCwOhKBxWWP2MGBah", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'regional encoding' OR d.file_name CONTAINS 'regional encoding' RETURN d.file_name, d.subject, d.date LIMIT 50"}}, {"tool_call_id": "gpBZBZ87tWZ0fnao1FhjD6epCr9BA24a", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'regional encoding' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "UsKxMS5Ud0JPqZK8p4GOpEjgA4WePPgg", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document {file_name:'meeting_minute_Dependency_and_Blocker_Resolution_3342.txt'}) OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN p.name, p.job_title LIMIT 50"}}, {"tool_call_id": "1sMKgi6gXG53aCAIOQ93Z0DTyZcLB7uw", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document {file_name:'meeting_minute_Dependency_and_Blocker_Resolution_3342.txt'}) OPTIONAL MATCH (p:Person)-[r]-(d) RETURN type(r) AS rel, p.name AS name LIMIT 50"}}, {"tool_call_id": "3TO48pw7FaJdlvn9fGQ2xZqxGLxnnSxb", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.body CONTAINS 'regional encoding configuration' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "S3TuXU7iHa71VTpa1yepD5L6wn40ajcS", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'encoding configuration' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "yJbnlbl0B2Vl9cZhCkaiAK8RSTFuyoDG", "tool_name": "fulltext_search", "arguments": {"query": "\"regional encoding configuration\" working session attendees", "top_k": 10, "rerank": false}}, {"tool_call_id": "QMPphrY55e6UHSpenedy5nmpvKknsWvp", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:ATTENDED]->(d:Document) RETURN count(d) AS attended_docs LIMIT 5"}}, {"tool_call_id": "kDtS1tox1wrKbKSuMOevYfJ8wLz8rUJx", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document {file_name:'meeting_minute_Dependency_and_Blocker_Resolution_3342.txt'}) RETURN d.body LIMIT 1"}}, {"tool_call_id": "X7KqCgKyNbZ4U3VkhSPHixbhNnwv25p1", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'regional' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "1kwfKEkllv0Yw65hE8eqaDmPq9r9QMPI", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document {file_name:'meeting_minute_Dependency_and_Blocker_Resolution_3342.txt'}) OPTIONAL MATCH (p:Person)-[r]->(d) RETURN type(r) AS rel, p.name AS name, labels(d) AS labels LIMIT 20"}}, {"tool_call_id": "Tqgp3KwGZvdze6ZZF3eAUbz8R7KmPtmG", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'encoding' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 60"}}, {"tool_call_id": "EHQkmfIqMCS9IssJvMoVYBBqbQNIAyUb", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name CONTAINS 'calendar_invite' RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 60"}}, {"tool_call_id": "t3tP1ZxMCvf4nnLutarPiYCHr1q1M91I", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'encoding configuration' RETURN d.file_name, d.subject, d.date, labels(d) ORDER BY d.date LIMIT 60"}}, {"tool_call_id": "Ss0ZSrU8mq93NGoH5md8QeISA6cKx74a", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Working Session' OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name, d.subject, collect(p.name) AS attendees ORDER BY d.date LIMIT 100"}}, {"tool_call_id": "g9sYtP5bkBCCSQA62Wfkvy0BQc3bBMJn", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Working Session' AND d.date >= date('2024-01-01') RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 100"}}, {"tool_call_id": "3JzZ0oLKkfzlsBTg91BptoloIrB9WJhT", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'regional encoding' WITH d, collect {(p.name) AS name} AS attendees RETURN d.file_name, d.subject, d.date LIMIT 10"}}, {"tool_call_id": "yjyBQPHsjJ4huhl2BaDiAo1NVcpoFNpK", "tool_name": "fulltext_search", "arguments": {"query": "regional encoding configuration - absent", "top_k": 5, "rerank": false}}, {"tool_call_id": "bNRv5ZDVr8Vuh8cfCLfTGjWrduqd7Otx", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'encoding' RETURN d.file_name, d.subject, d.date, labels(d) ORDER BY d.date LIMIT 60"}}]
+True Answer: []
+--- Run statistics ---
+Elapsed: 30.75 s
+Input tokens: 224086
+Output tokens: 4084
+Total tokens: 228170
+Model calls: 14
+  Call 1: input 3790, output 182, total 3972
+  Call 2: input 9132, output 255, total 9387
+  Call 3: input 9467, output 212, total 9679
+  Call 4: input 10076, output 565, total 10641
+  Call 5: input 13258, output 376, total 13634
+  Call 6: input 13703, output 346, total 14049
+  Call 7: input 15401, output 86, total 15487
+  Call 8: input 15639, output 357, total 15996
+  Call 9: input 16188, output 61, total 16249
+  Call 10: input 20035, output 64, total 20099
+  Call 11: input 20241, output 711, total 20952
+  Call 12: input 24011, output 126, total 24137
+  Call 13: input 26175, output 139, total 26314
+  Call 14: input 26970, output 604, total 27574
+End-to-end output tokens/second: 132.81
+--------------------------------------------------
+Question: Who are the employees of streamvibe studios?
+Answer: There are **120 employees** recorded with `company = "StreamVibe Studios"` in the knowledge graph. Full roster (name — job title):
+
+1. Charlene Berends — Accountant
+2. Clara Perry — Accountant
+3. Gaelle Begum — Accountant
+4. Thierry Zaccardo — Accountant
+5. Justin Anderson — Accountant
+6. Maria Pilar Heath — Accountant
+7. Samuel Jesus — Accountant
+8. Gabriel Hultgren — Accountant
+9. David Pena — Accountant
+10. Luciano Richards — Attorney
+11. Declan Pisano — Attorney
+12. Linda Rodriguez — Marketing Specialist
+13. Brenda Hurst — Systems Administrator
+14. Michele Pieper — Department Manager
+15. Raymond Reeves — Content Creator
+16. Brittany Lee — Content Creator
+17. Gilles Robinson — Accountant
+18. Elena Kristoffersson — Chief Technology Officer
+19. Shari Monti — Finance & Administration Manager
+20. Silvia Faria — Business Analyst
+21. Marcelo Vincent — Systems Administrator
+22. Robert Battisti — Systems Administrator
+23. Aida Casale — Coordinator
+24. Henriette Norman — Coordinator
+25. Erik Marechal — Business Analyst
+26. Aurore Swart — Systems Administrator
+27. James Cavalcanti — Marketing Specialist
+28. Michael Lee — Marketing Specialist
+29. Elizabeth Allan — Producer
+30. Beverley Trujillo — Attorney
+31. Elizabeth Vaz — Marketing Specialist
+32. Ashleigh Lee — Marketing Specialist
+33. Sophia Cortez — Accountant
+34. Michelle Collins — Marketing Specialist
+35. Thomas Barnett — Marketing Specialist
+36. Nathalie Miltenburg — Accountant
+37. Elizabeth Gaytan — Producer
+38. Elizabeth Mol — Marketing Specialist
+39. Jason Reeves — Marketing Specialist
+40. Michelle Lopez — Marketing Specialist
+41. Thomas Shah — Marketing Specialist
+42. Christopher Reeves — Marketing Specialist
+43. Eric Leclercq — Attorney
+44. Constance Reeves — Marketing Specialist
+45. Jose Antonio Centeno — Coordinator
+46. Theophile Carr — Coordinator
+47. Luis Angel Pincherle — Coordinator
+48. Adam Garcia — Coordinator
+49. Richard Williams — Coordinator
+50. Nout Collignon — Coordinator
+51. Alexandra Arteaga — Coordinator, Talent & Creator Relations
+52. Nelly Andrews — Coordinator
+53. Timothy Pimenta — Coordinator
+54. Sebastiao Reising — Coordinator
+55. Slobodan Reeves — Content Creator
+56. Courtney Reeves — Content Creator
+57. Thomas Manjon — Producer
+58. Benjamin Galuppi — Systems Administrator
+59. Ann-Louise Hill — Systems Administrator
+60. James Silva — Producer
+61. Zoey Dupuy — Business Analyst
+62. Elias Teixeira — Business Analyst
+63. Ugo Huls — Business Analyst
+64. Reiner Vieira — Business Analyst
+65. Laura Haring — Business Analyst
+66. Jennifer Anthony — Business Analyst
+67. Jessica Warren — Business Analyst
+68. Julia Flynn — Business Analyst
+69. Benito Johnson — Business Analyst
+70. Christie Dippel — Attorney
+71. Darko Oostendorp — Attorney
+72. Lisa Wilson — Accountant
+73. Mariechen Piret — Systems Administrator
+74. Victoria Oneal — Systems Administrator
+75. Javi Vallin — Chief Executive Officer
+76. Svetlana Wiek — Accountant
+77. Stephane Huerta — Accountant
+78. Jakob Andersson — Accountant
+79. Cristina Hagman — Attorney
+80. Michelle Barbier — Content Creator
+81. James Moreira — Producer
+82. Noa Onisto — Systems Administrator
+83. Barbara Porras — Systems Administrator
+84. Elizabeth Davis — Producer
+85. Martino Bramante — Sales & Marketing Director
+86. Caleb Lane — Director of Legal, Compliance & Business Affairs
+87. Gustav Overdijk — Attorney
+88. Maximilian Rocca — Attorney
+89. Azra Demir — Attorney, Legal, Compliance & Business Affairs
+90. Megan Amo — Attorney
+91. Denis Garrido — Attorney
+92. Luara Dussen — Systems Administrator
+93. Cynthia Corral — Systems Administrator
+94. James Vera — Producer
+95. Bo Kuhnert — Systems Administrator
+96. Ana Luiza Hurtado — Systems Administrator
+97. Birgitta Martins — Director of Strategic Partnerships
+98. Thomas Conceicao — Content Creator
+99. Isabel Allain — Producer
+100. Germana Kroll — Attorney
+101. Amir Lee — Marketing Specialist
+102. Lucca Trub — Talent & Creator Relations
+103. Michelle Robertson — Marketing Specialist
+104. Phileine Goncalves — Accountant
+105. Elin Echeverria — Coordinator
+106. Michelle Gregory — Marketing Specialist
+107. Adelina Traore — Systems Administrator
+108. Michelle Fritsch — Marketing Specialist
+109. Nadine Barros — Director of Technical Operations & Digital Infrastructure
+110. Flor Wauthier — Chief Financial Officer
+111. Germaine Alcolea — Attorney
+112. Patricia Bouchet — Systems Administrator
+113. Jean Valentine — Accountant
+114. Elizabeth Zecchini — Content Creator
+115. Erika Giovine — Coordinator
+116. Elizabeth Mispelen — Marketing Specialist
+117. Ronald Olsson — Business Analyst
+118. Dennis Hardy — Accountant
+119. Jeffrey Peixoto — Systems Administrator
+120. Ingried Renteria — Business Analyst
+
+Note: two additional Person records (Linda Rodriguez as Producer, James Berg as Producer) and one blank record have no `company` value, so they are excluded from the count above.
+Tool calls: [{"tool_call_id": "zjYXZZ4obQjcOwBDeNK3PxzoVVznCwFe", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person) RETURN p.name, p.job_title, p.company LIMIT 200"}}, {"tool_call_id": "RXXA146BezHoxrL3dyJOewhOAdMyX4Ny", "tool_name": "fulltext_search", "arguments": {"query": "StreamVibe Studios"}}, {"tool_call_id": "ZW1wVaIobENwv8flY7eIIW20jHX0fut3", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person) WHERE p.company = 'StreamVibe Studios' RETURN count(p) AS n"}}]
+True Answer: ['Germana Kroll', 'Elin Echeverria', 'Ingried Renteria', 'Michelle Gregory', 'Patricia Bouchet', 'Jean Valentine', 'Isabel Allain', 'Dennis Hardy', 'Thomas Conceicao', 'Adelina Traore', 'Elizabeth Mispelen', 'Germaine Alcolea', 'Erika Giovine', 'Ronald Olsson', 'Michelle Robertson', 'Jeffrey Peixoto', 'Phileine Goncalves', 'James Berg', 'Nathalie Miltenburg', 'Elizabeth Zecchini', 'Brenda Hurst', 'Michelle Fritsch', 'Benito Johnson', 'Julia Flynn', 'Jessica Warren', 'Silvia Faria', 'Jennifer Anthony', 'Laura Haring', 'Reiner Vieira', 'Ugo Huls', 'Elias Teixeira', 'Zoey Dupuy', 'Erik Marechal', 'Birgitta Martins', 'Cristina Hagman', 'Beverley Trujillo', 'Denis Garrido', 'Eric Leclercq', 'Darko Oostendorp', 'Christie Dippel', 'Megan Amo', 'Azra Demir', 'Maximilian Rocca', 'Gustav Overdijk', 'Declan Pisano', 'Luciano Richards', 'Caleb Lane', 'Luara Dussen', 'Noa Onisto', 'Robert Battisti', 'Victoria Oneal', 'Mariechen Piret', 'Cynthia Corral', 'Aurore Swart', 'Marcelo Vincent', 'Benjamin Galuppi', 'Ana Luiza Hurtado', 'Ann-Louise Hill', 'Bo Kuhnert', 'Barbara Porras', 'Nadine Barros', 'Jakob Andersson', 'Sophia Cortez', 'Stephane Huerta', 'Svetlana Wiek', 'Lisa Wilson', 'Gilles Robinson', 'David Pena', 'Charlene Berends', 'Gabriel Hultgren', 'Samuel Jesus', 'Maria Pilar Heath', 'Justin Anderson', 'Thierry Zaccardo', 'Gaelle Begum', 'Clara Perry', 'Shari Monti', 'Sebastiao Reising', 'Jose Antonio Centeno', 'Timothy Pimenta', 'Nelly Andrews', 'Henriette Norman', 'Aida Casale', 'Alexandra Arteaga', 'Nout Collignon', 'Richard Williams', 'Adam Garcia', 'Luis Angel Pincherle', 'Theophile Carr', 'Lucca Trub', 'Constance Reeves', 'Amir Lee', 'Linda Rodriguez', 'Christopher Reeves', 'James Cavalcanti', 'Thomas Shah', 'Michael Lee', 'Ashleigh Lee', 'Michelle Collins', 'Michelle Lopez', 'Elizabeth Vaz', 'Thomas Barnett', 'Jason Reeves', 'Elizabeth Mol', 'Martino Bramante', 'Brittany Lee', 'Raymond Reeves', 'Michelle Barbier', 'Courtney Reeves', 'Slobodan Reeves', 'James Moreira', 'James Vera', 'Elizabeth Allan', 'Elizabeth Davis', 'Elizabeth Gaytan', 'Thomas Manjon', 'James Silva', 'Michele Pieper', 'Javi Vallin', 'Flor Wauthier', 'Elena Kristoffersson']
+--- Run statistics ---
+Elapsed: 18.71 s
+Input tokens: 25210
+Output tokens: 2833
+Total tokens: 28043
+Model calls: 3
+  Call 1: input 3782, output 95, total 3877
+  Call 2: input 10652, output 177, total 10829
+  Call 3: input 10776, output 2561, total 13337
+End-to-end output tokens/second: 151.43
+--------------------------------------------------
+Question: What is the total number of employees who joined streamvibe studios after January 6th, 2024?
+Answer: I'll check what the knowledge graph actually contains regarding StreamVibe Studios.I cannot determine that number — the knowledge base does not contain the data needed to answer it.
+
+**What the evidence shows:**
+- The graph contains **120 people** whose company property is `StreamVibe Studios` (e.g., Javi Vallin — Chief Executive Officer, Elena Kristoffersson — Chief Technology Officer, Flor Wauthier — Chief Financial Officer, and many Accountants, Attorneys, Marketing Specialists, Coordinators, Producers, Business Analysts, Systems Administrators, Content Creators, and Directors).
+- However, `:Person` nodes have only `name`, `email`, `job_title`, `company`, and `seniority`. There is **no employment start date or hire date property**, so no per-person join date can be filtered against January 6, 2024.
+
+**Targeted searches for explicit hire/onboarding announcements** returned no relevant results. The closest items were internal project/recruitment discussions, none of which announce a new hire or state a start date:
+- `email_Creative_talent_sourcing_a554.txt` (2024-02-19, "Building our creative team for upcoming projects") — discusses refining recruitment strategy for designers, writers, and multimedia specialists, but names no new hires.
+- `meeting_minute_Weekly_Team_Standup_58ce.txt` (2024-02-05) — a Business Operations Team standup listing existing team members and project progress.
+
+**Conclusion:** the count of employees who joined StreamVibe Studios after January 6, 2024 is not supported by any retrieved record. All 120 StreamVibe Studios employees appear in the graph without date attribution, so they cannot be sorted as "joined after" that date.
+Tool calls: [{"tool_call_id": "i4Ck8CURM8w0TOnmUHF7xZH5DsC0KYJH", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person) WHERE p.company = 'StreamVibe Studios' RETURN p.name, p.email, p.job_title, p.seniority LIMIT 200"}}, {"tool_call_id": "7lCLRVD4HP2tzd60Qkeb75CTEgAMnplT", "tool_name": "fulltext_search", "arguments": {"query": "StreamVibe Studios hire join new employee start date", "top_k": 10, "rerank": true}}, {"tool_call_id": "QKwaiP4HzaJLtkZRGmwxX0qoczIniN3y", "tool_name": "fulltext_search", "arguments": {"query": "welcome new hire onboarded first day joining the company announcement", "top_k": 10, "rerank": true}}]
+True Answer: 22
+--- Run statistics ---
+Elapsed: 11.61 s
+Input tokens: 33050
+Output tokens: 706
+Total tokens: 33756
+Model calls: 3
+  Call 1: input 3797, output 207, total 4004
+  Call 2: input 12762, output 88, total 12850
+  Call 3: input 16491, output 411, total 16902
+End-to-end output tokens/second: 60.83
+--------------------------------------------------
+Question: How many employees started working at StreamVibe Studios before 16 Jan 2024?
+Answer: **I can't determine this from the available data.**
+
+- The knowledge graph records 120 people whose `company` is StreamVibe Studios (`MATCH (p:Person {company: 'StreamVibe Studios'})` → count = 120), but :Person nodes carry only `name`, `email`, `job_title`, `company`, and `seniority` — there is **no verified start-date property**.
+- Two targeted document searches (for start/join-date or new-hire/onboarding announcements) returned no explicit hire-date announcements — only routine emails, meeting minutes, and agendas referencing project progress and, in one case, onboarding team members to a monitoring protocol (meeting_minute_Testing_and_Validation_Checkpoint_ed70.txt, 2024-03-27), which is not a start date.
+
+**Supported by evidence:** StreamVibe Studios has 120 employees in the graph; document activity from 2024-01-02 onward shows these employees already active (e.g., re_email_Dietary_restriction_discussion_4f9f.txt, 2024-01-02, signed by CEO Javi Vallin).
+
+**Uncertain:** the number hired specifically before 2024-01-16 — no hire/start dates are recorded anywhere in the retrieved evidence.
+Tool calls: [{"tool_call_id": "z9UVQwRg5qlCMioaWUWX8XwK8z1gCMIR", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person) RETURN p.name AS name, p.job_title AS job_title, p.company AS company LIMIT 200"}}, {"tool_call_id": "pyAsWR4gOPvdWCf0jL7ui3cPSdP0K07g", "tool_name": "fulltext_search", "arguments": {"query": "start date join date StreamVibe Studios new employee", "top_k": 10, "rerank": true}}, {"tool_call_id": "DpU4Sme0XMDRHCabzAvZ2j7Zgju8u8Ub", "tool_name": "fulltext_search", "arguments": {"query": "welcome new team member first day onboarding announcement", "top_k": 10, "rerank": true}}, {"tool_call_id": "9c6tSP00H9Spcr71z6MynIIJcCNu4i9b", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person {company: 'StreamVibe Studios'}) RETURN count(p) AS streamvibe_employees"}}]
+True Answer: 100
+--- Run statistics ---
+Elapsed: 12.03 s
+Input tokens: 43998
+Output tokens: 773
+Total tokens: 44771
+Model calls: 4
+  Call 1: input 3793, output 167, total 3960
+  Call 2: input 10485, output 118, total 10603
+  Call 3: input 14795, output 149, total 14944
+  Call 4: input 14925, output 339, total 15264
+End-to-end output tokens/second: 64.28
+--------------------------------------------------
+Question: Who began employment at StreamVibe Studios during the week starting on 19 Feb 2024?
+Answer: **No evidence supports anyone beginning employment at StreamVibe Studios during the week of 19–25 Feb 2024.**
+
+What I checked:
+- The week of 2024-02-19 → 2024-02-25 contains 281 documents (min/max dates confirmed), and none of the keyword-scoped queries within that window returned any document announcing a new hire, first day, or new position at StreamVibe Studios (queries on "first day", "first week", "new position", "joined StreamVibe", "starting this week", "began working", "new to StreamVibe", "onboarding", "new hire", "hired" all returned zero matches in that date range — the only nearby hits were about onboarding *processes* for subscribers/new team members, e.g. `email_Editorial_workflow_optimization_b1bf.txt` and `email_Creative_talent_sourcing_a554.txt`, not about a specific person starting).
+
+The explicit "first day / new position / just joined StreamVibe Studios" announcements in the corpus are all dated **2024-03-30** (e.g. `email_Content_format_specifications_92f6.txt` – Michelle; `email_Subscriber_growth_tactics_f617.txt` – Thomas Conceicao; `email_Engagement_measurement_tools_53ed.txt` – Dennis Hardy; `email_Creative_feedback_integration_403f.txt` – Patricia Bouchet; `email_Editorial_workflow_optimization_ffa8.txt` – Elin Echeverria; `email_Distribution_channel_strategy_b45c.txt` – Germana Kroll, "began working for StreamVibe Studios as of this week").
+
+Note also that `:Person` nodes carry no verified start-date property, so start dates can only be inferred from document text. My document search for that week was truncated by the tool-call limit, so I can't claim it was exhaustive — but no start-of-employment announcement for 19–25 Feb 2024 surfaced in the retrieved evidence.
+Tool calls: [{"tool_call_id": "RitE5rpFtvk5Zpf3Ae6q3W0F0xPrcnee", "tool_name": "fulltext_search", "arguments": {"query": "StreamVibe Studios new hire start date", "top_k": 20}}, {"tool_call_id": "UVnm91dWwCGuSdJbEbXoI9YZGimusSkf", "tool_name": "vector_search", "arguments": {"query": "new employee joining the company starting date announcement", "top_k": 15}}, {"tool_call_id": "TKfpQSgYhGqRhMz4D2LapU5E5hj6ee2o", "tool_name": "resolve_date_range", "arguments": {"period": "week of 2024-02-19"}}, {"tool_call_id": "3BLw9NoOsWv5sfV2TaV7w84uPRz2y0Nf", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') RETURN d.file_name, d.subject, d.date, d.body LIMIT 200"}}, {"tool_call_id": "wURqL5St6N2ggeRFsnm0GSLn7g2zh28O", "tool_name": "fulltext_search", "arguments": {"query": "\"started my new position\"", "top_k": 20, "rerank": false}}, {"tool_call_id": "jz62rME3v4WLLxtOhXTG4SNUpr5gYOaG", "tool_name": "fulltext_search", "arguments": {"query": "first day onboarding new employee StreamVibe Studios", "top_k": 15, "rerank": false}}, {"tool_call_id": "2JGifZ5FGWQKC7coLBVxSi0elXf2HV77", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'first week' OR d.body CONTAINS 'new to StreamVibe' OR d.body CONTAINS 'starting this week' OR d.body CONTAINS 'just joined' OR d.body CONTAINS 'new position' OR d.body CONTAINS 'starting at StreamVibe') RETURN d.file_name, d.subject, d.date, d.body LIMIT 50"}}, {"tool_call_id": "1NPR2CdpJCZzdub2I6LQDuf4jCVS0QCU", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "yedOmyFCZuqPHXhdBT4315va82656M32", "tool_name": "fulltext_search", "arguments": {"query": "\"welcome to StreamVibe Studios\" new hire announcement", "top_k": 10, "rerank": false}}, {"tool_call_id": "iZL9he4gAo4tO4gWF4R54VsxYncNKmVf", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND d.body IS NOT NULL RETURN count(d) AS docs, min(d.date) AS minDate, max(d.date) AS maxDate"}}, {"tool_call_id": "4vXIVjlod5PMHk7DNsGhFNa8K0X87zCM", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND (toLower(d.body) CONTAINS 'first day' OR toLower(d.body) CONTAINS 'first week' OR toLower(d.body) CONTAINS 'new position' OR toLower(d.body) CONTAINS 'joined streamvibe' OR toLower(d.body) CONTAINS 'onboarding' OR toLower(d.body) CONTAINS 'hired' OR toLower(d.body) CONTAINS 'welcome') RETURN d.file_name, d.subject, d.date LIMIT 20"}}, {"tool_call_id": "04e4aRwM9V87KcSqtPJC7h3XLwRkBwzq", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND (toLower(d.body) CONTAINS 'first day' OR toLower(d.body) CONTAINS 'first week' OR toLower(d.body) CONTAINS 'new position' OR toLower(d.body) CONTAINS 'joined streamvibe' OR toLower(d.body) CONTAINS 'hired') RETURN d.file_name, d.subject, d.date, d.body LIMIT 20"}}, {"tool_call_id": "p9z5Zj25QwHt4K5sIMb2RveeKiDRCI2B", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND toLower(d.body) CONTAINS 'onboarding' RETURN d.file_name, d.subject, d.date, d.body LIMIT 20"}}, {"tool_call_id": "X4WyWzL8MByPH3i9wKxOGDkZhmIJ2SpM", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND (toLower(d.body) CONTAINS 'new hire' OR toLower(d.body) CONTAINS 'starting monday' OR toLower(d.body) CONTAINS 'starts today' OR toLower(d.body) CONTAINS 'starting today' OR toLower(d.body) CONTAINS 'first day' OR toLower(d.body) CONTAINS 'new team member' OR toLower(d.body) CONTAINS 'new employee') RETURN d.file_name, d.subject, d.date, d.body LIMIT 20"}}, {"tool_call_id": "Yoywa7gtC1A3riWYga42Ge7j1aH7TUJy", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND (toLower(d.subject) CONTAINS 'new' OR toLower(d.subject) CONTAINS 'join' OR toLower(d.subject) CONTAINS 'welcome' OR toLower(d.subject) CONTAINS 'hire' OR toLower(d.subject) CONTAINS 'start') RETURN d.file_name, d.subject, d.date LIMIT 20"}}, {"tool_call_id": "zKp73E58WMdiEvalcGKDByHEmkuxbE77", "tool_name": "fulltext_search", "arguments": {"query": "\"StreamVibe Studios\" \"first day\" OR \"joining\" OR \"new employee\" February 2024", "top_k": 20, "rerank": false}}, {"tool_call_id": "pNpDLFzk5EXDKDzty62EMMVRX1yVm6WY", "tool_name": "fulltext_search", "arguments": {"query": "\"joined StreamVibe Studios as an employee\"", "top_k": 20, "rerank": false}}, {"tool_call_id": "5ZiVlqqEHOPtMzScrBhaYxJaBlsV71FZ", "tool_name": "fulltext_search", "arguments": {"query": "\"starting today\" OR \"started today\" OR \"began\" OR \"first day\" StreamVibe Studios employee", "top_k": 20, "rerank": false}}, {"tool_call_id": "ey19Af3NGTYeJOeJ66CsYmiXyvgHDamB", "tool_name": "fulltext_search", "arguments": {"query": "\"my first day\" OR \"first week\" OR \"new role\" OR \"new position at StreamVibe\"", "top_k": 20, "rerank": false}}, {"tool_call_id": "FUQkvYtF94boL5y43LARRWuTRexKW22A", "tool_name": "vector_search", "arguments": {"query": "employee announces they just started at StreamVibe Studios first day getting up to speed", "top_k": 20, "rerank": false}}, {"tool_call_id": "1up8iW6FK5rTOSyxKD9QK5S4rFf49J8U", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-02-19') AND d.date <= date('2024-02-25') AND (d.body CONTAINS 'first day' OR d.body CONTAINS 'first week' OR d.body CONTAINS 'new position' OR d.body CONTAINS 'joined StreamVibe' OR d.body CONTAINS 'starting this week' OR d.body CONTAINS 'started my' OR d.body CONTAINS 'began working' OR d.body CONTAINS 'new to StreamVibe') RETURN d.file_name, d.subject, d.date LIMIT 20"}}]
+True Answer: []
+--- Run statistics ---
+Elapsed: 33.98 s
+Input tokens: 464031
+Output tokens: 2959
+Total tokens: 466990
+Model calls: 14
+  Call 1: input 3795, output 156, total 3951
+  Call 2: input 14293, output 259, total 14552
+  Call 3: input 19591, output 209, total 19800
+  Call 4: input 24802, output 155, total 24957
+  Call 5: input 25277, output 147, total 25424
+  Call 6: input 32119, output 260, total 32379
+  Call 7: input 32843, output 147, total 32990
+  Call 8: input 33047, output 96, total 33143
+  Call 9: input 34762, output 305, total 35067
+  Call 10: input 37648, output 139, total 37787
+  Call 11: input 42864, output 152, total 43016
+  Call 12: input 50405, output 227, total 50632
+  Call 13: input 56236, output 82, total 56318
+  Call 14: input 56349, output 625, total 56974
+End-to-end output tokens/second: 87.09
+--------------------------------------------------
+Question: Who was the organizer of the Martino Bramante x Elizabeth Mol Meeting meeting?
+Answer: Martino Bramante was the organizer of the "Martino Bramante x Elizabeth Mol Meeting" — he organized all occurrences of that meeting (calendar_invite_martino_bramante_7e66.txt dated 2024-02-29, calendar_invite_martino_bramante_bb41.txt dated 2024-01-11, and calendar_invite_martino_bramante_c532.txt dated 2024-02-15), per the :ORGANIZED relationships in the graph.
+Tool calls: [{"tool_call_id": "ie3NR57CVIjCCCRaFm8CbZSbYbAn9I4b", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:ORGANIZED]->(m:Document) WHERE CONTAINS(m.subject, 'Martino Bramante') OR CONTAINS(m.file_name, 'Martino Bramante') RETURN m.file_name, m.subject, m.date, p.name AS organizer LIMIT 50"}}, {"tool_call_id": "BHeBcdjeDXqQ5ks40NoyjlgwKRXn7HqV", "tool_name": "cypher_query", "arguments": {"query": "MATCH (p:Person)-[:ORGANIZED]->(m:Document) WHERE m.subject CONTAINS 'Martino Bramante' OR m.file_name CONTAINS 'Martino Bramante' RETURN m.file_name, m.subject, m.date, p.name AS organizer LIMIT 50"}}]
+True Answer: Martino Bramante
+--- Run statistics ---
+Elapsed: 2.76 s
+Input tokens: 12242
+Output tokens: 341
+Total tokens: 12583
+Model calls: 3
+  Call 1: input 3787, output 136, total 3923
+  Call 2: input 4044, output 85, total 4129
+  Call 3: input 4411, output 120, total 4531
+End-to-end output tokens/second: 123.64
+--------------------------------------------------
+Question: Who participated in the meeting titled elena kristoffersson x michele pieper meeting?
+Answer: The meeting titled **"Elena Kristoffersson x Michele Pieper Meeting"** ran weekly from 2024-01-05 through 2024-03-29 (15 occurrences, e.g., `calendar_invite_elena_kristoffersson_7a4a.txt` … `calendar_invite_elena_kristoffersson_aa85.txt`).
+
+Participants in every occurrence (per :ATTENDED relationships):
+- **Elena Kristoffersson**
+- **Michele Pieper**
+
+Elena Kristoffersson is also recorded as the organizer (:ORGANIZED) of each occurrence and as the sender (:SENT) of the calendar invites, which both parties received (:RECEIVED). No other attendees appear in the graph for this meeting.
+Tool calls: [{"tool_call_id": "TZC2yYEMgPQx8zisQmN9vKFbAUBMSX9c", "tool_name": "fulltext_search", "arguments": {"query": "Elena Kristoffersson x Michele Pieper meeting", "top_k": 5}}, {"tool_call_id": "EODietOxl2teFpJzzGZCmE8ONMdCTWny", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject = 'Elena Kristoffersson x Michele Pieper Meeting'\nOPTIONAL MATCH (p:Person)-[r]->(d)\nRETURN d.date AS date, d.file_name AS file, p.name AS person, type(r) AS rel\nORDER BY d.date\nLIMIT 200"}}]
+True Answer: ['Michele Pieper', 'Elena Kristoffersson']
+--- Run statistics ---
+Elapsed: 3.18 s
+Input tokens: 17733
+Output tokens: 318
+Total tokens: 18051
+Model calls: 3
+  Call 1: input 3791, output 56, total 3847
+  Call 2: input 4364, output 98, total 4462
+  Call 3: input 9578, output 164, total 9742
+End-to-end output tokens/second: 100.06
+--------------------------------------------------
+Question: What meetings are linked to series 1-5 post-production delivery package assembly?
+Answer: I'll search for documents related to this topic.Let me query the graph for all documents with this subject.Three meetings/documents carry the subject **"Series 1-5 Post-Production Delivery Package Assembly - Project Sync"**, plus one closely related review:
+
+| Document | Subject | Date |
+|---|---|---|
+| `agenda_Quality_Assurance_and_Testing_Review_fe5f.txt` | Series 1-5 Post-Production Delivery Package Assembly - Project Sync | 2024-01-08 |
+| `meeting_minute_Next_Phase_Planning_and_Execution_5961.txt` | Series 1-5 Post-Production Delivery Package Assembly - Project Sync | 2024-02-07 |
+| `meeting_minute_Project_Retrospective_and_Lessons_Learne_54ea.txt` | Series 1-5 Post-Production Delivery Package Assembly - Project Sync | 2024-03-08 |
+
+Related document (different subject, same workstream):
+- `meeting_minute_Next_Phase_Planning_and_Execution_ce90.txt` — "Post-Production Delivery Package Automation System Review" (2024-02-19)
+
+**Linked people (identical across all four):** Elizabeth Allan sent each document; Linda Rodriguez, James Moreira, James Vera, Elizabeth Davis, Elizabeth Gaytan, Thomas Manjon, and James Silva received them. Note that these connections are `:SENT`/`:RECEIVED` edges rather than `:ATTENDED`, so the graph does not formally register a meeting-attendance record — participant lists come from the document bodies' recipient lists.
+
+Content themes per meeting: the Jan-08 agenda covers quality assurance and testing across content research framework, social media asset compilation, viral content script, rough cut assembly and feasibility studies; the Feb-07 minutes cover next-phase planning (failover incident/recovery documentation, CDN endpoint failover testing, metrics synthesis, bitrate profile, CDN performance analysis); the Mar-08 minutes cover the project retrospective and lessons learned, including Project S1PDPA refinements from controlled user-group testing.
+Tool calls: [{"tool_call_id": "GMcLcnHNuiF4RJMNtPPJlGaRLOu4vDbH", "tool_name": "fulltext_search", "arguments": {"query": "post-production delivery package assembly", "top_k": 10}}, {"tool_call_id": "xek2iJ5O2FmaETKdG8Hn7qkf5Uiqtfdj", "tool_name": "vector_search", "arguments": {"query": "series 1-5 post-production delivery package assembly meeting", "top_k": 10}}, {"tool_call_id": "Im4BfpXez10IEqsz6zaNfhhwAdcj8HQA", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Series 1-5 Post-Production Delivery Package Assembly' OPTIONAL MATCH (p:Person)-[:ATTENDED]->(d) RETURN d.file_name, d.subject, d.date, collect(p.name) AS attendees ORDER BY d.date LIMIT 200"}}, {"tool_call_id": "TKmWzwVxmpE6nsVkhAMydkId0gxRPs8t", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.subject CONTAINS 'Post-Production Delivery' OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, collect(p.name + ':' + type(r)) AS participants ORDER BY d.date LIMIT 200"}}]
+True Answer: ['Series 1-5 Post-Production Delivery Package Assembly - Project Sync']
+--- Run statistics ---
+Elapsed: 10.76 s
+Input tokens: 39252
+Output tokens: 898
+Total tokens: 40150
+Model calls: 4
+  Call 1: input 3788, output 128, total 3916
+  Call 2: input 11294, output 154, total 11448
+  Call 3: input 11692, output 96, total 11788
+  Call 4: input 12478, output 520, total 12998
+End-to-end output tokens/second: 83.49
+--------------------------------------------------
+Question: Which monthly meetings about stakeholder communication plan occurred in quarter 1 of 2024?
+Answer: Based on the knowledge graph, there are exactly **two documents** whose file names reference the "Stakeholder Communication Plan" series, and both fall inside Q1 2024 (2024-01-01 → 2024-03-31):
+
+**1. `agenda_Stakeholder_Communication_Plan_8c30.txt` — 2024-01-03**
+- Subject: *Netflix Acquisition Deal Tracker Dashboard Planning* (Agenda)
+- Sent by Linda Rodriguez; received by Amir Lee and Constance Reeves
+- Content: aligning on strategy/progress across workstreams (social media content calendar ~14%, content research framework development ~21%, social media content packaging) and coordinating dependencies
+- Related follow-ups in the same project were explicitly set up as a recurring monthly cadence: the kickoff minute `meeting_minute_Project_Kickoff_and_Scope_Definition_7dfd.txt` (2024-02-02, same subject) states "we decided to schedule monthly syncs moving forward"
+
+**2. `meeting_minute_Stakeholder_Communication_Plan_2e54.txt` — 2024-03-04**
+- Subject: *Production Budget Reconciliation & Close-Out System – Project Sync* (Meeting minute)
+- Sent by Gilles Robinson; received by Lisa Wilson, Svetlana Wiek, Stephane Huerta, Sophia Cortez, Jakob Andersson
+- Content: progress review (regional response readiness assessment ~80%, monitoring system validation ~33%, response protocol documentation; overall project ~67%), with a next check-in planned
+
+No other "Stakeholder Communication Plan" file names appear in the graph, and neither of these two is documented as being a strictly monthly series on its own — the monthly cadence is only evidenced in the associated Netflix Acquisition Deal Tracker Dashboard project minutes. Note also that only these two file names were matched; other Q1 2024 department/team communication meetings (e.g., Strategic Partnerships & Business Development Sync on 2024-01-04, 2024-02-05 and 2024-03-04, which committed to a "monthly review cadence") exist but are not labeled as stakeholder communication plan documents.
+Tool calls: [{"tool_call_id": "J916GmvUTGnzC8M0DUFxx3gEd1CuwfUu", "tool_name": "resolve_date_range", "arguments": {"period": "Q1 2024"}}, {"tool_call_id": "Fm393V7L2bvXld1lAhKoSdQIBzkHpkse", "tool_name": "fulltext_search", "arguments": {"query": "stakeholder communication plan monthly meeting", "top_k": 10, "rerank": false}}, {"tool_call_id": "heFKcCoji03NQTnsvSilOBG7c2TLtfPR", "tool_name": "fulltext_search", "arguments": {"query": "\"stakeholder communication plan\"", "top_k": 10, "rerank": false}}, {"tool_call_id": "YvEpaCM5yY1MTcc1Tnqr9caRPglFRlhc", "tool_name": "fulltext_search", "arguments": {"query": "stakeholder communication plan monthly review cadence meeting", "top_k": 10, "rerank": true}}, {"tool_call_id": "SlU952CNYP3ZJ736KJsnfnKQnz2QsWqD", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.date >= date('2024-01-01') AND d.date <= date('2024-03-31') AND (toLower(coalesce(d.subject,'')) CONTAINS 'communication plan' OR toLower(coalesce(d.file_name,'')) CONTAINS 'communication') RETURN d.file_name, d.subject, d.date ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "0OuEXHScivb7DEEhYzLBfU8EVYXlNYXK", "tool_name": "fulltext_search", "arguments": {"query": "stakeholder communication", "top_k": 15, "rerank": false}}, {"tool_call_id": "peoWufepbzXy0a62hz6WUBAKQvx5yyJW", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE toLower(d.file_name) CONTAINS 'stakeholder_communication' RETURN d.file_name, labels(d), d.subject, d.date ORDER BY d.date LIMIT 50"}}, {"tool_call_id": "3LA5Ks8N6Nhtmutk5Ffc41vIs1hokdl0", "tool_name": "cypher_query", "arguments": {"query": "MATCH (d:Document) WHERE d.file_name IN ['agenda_Stakeholder_Communication_Plan_8c30.txt','meeting_minute_Stakeholder_Communication_Plan_2e54.txt'] OPTIONAL MATCH (p:Person)-[r]->(d) RETURN d.file_name, d.subject, d.date, type(r) AS rel, p.name AS person ORDER BY d.file_name LIMIT 50"}}, {"tool_call_id": "aDt6JnXIaj0vO7OLi79yxrahgx8d4RiX", "tool_name": "fulltext_search", "arguments": {"query": "Stakeholder Communication Plan Netflix Acquisition Deal Tracker Dashboard Planning Production Budget Reconciliation Close-Out System Project Sync", "top_k": 5, "rerank": false}}]
+True Answer: ['Production Budget Reconciliation & Close-Out System - Project Sync', 'Netflix Acquisition Deal Tracker Dashboard Planning']
+--- Run statistics ---
+Elapsed: 15.25 s
+Input tokens: 75801
+Output tokens: 1405
+Total tokens: 77206
+Model calls: 6
+  Call 1: input 3792, output 124, total 3916
+  Call 2: input 7446, output 172, total 7618
+  Call 3: input 11243, output 171, total 11414
+  Call 4: input 16424, output 70, total 16494
+  Call 5: input 16723, output 214, total 16937
+  Call 6: input 20173, output 654, total 20827
+End-to-end output tokens/second: 92.15
+--------------------------------------------------
