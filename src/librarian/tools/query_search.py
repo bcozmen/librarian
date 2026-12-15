@@ -126,6 +126,10 @@ def create_query_search_tool(backend, max_results=200):
         OPTIONAL MATCH (sender:Person)-[:SENT]->(d)
         RETURN d.file_name, sender.name AS sender
         rather than returning an unbound pattern such as (p)-[:SENT]->(d).
+        Use `labels(n)` for node labels, `type(r)` for relationship types (not
+        `r.type` or `labels(r)`), `CONTAINS` for substring matching, and
+        `date('YYYY-MM-DD')` when comparing `d.date` (which is a Neo4j DATE,
+        not a string).
 
         Only read-only Cypher is supported, and the configured Neo4j database
         must be read-only. The query is capped in Neo4j at 201 rows;
